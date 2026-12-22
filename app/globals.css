@@ -52,7 +52,17 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   position:absolute;left:47.9%;top:31.5%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:1.62cqw;z-index:2;
 }
-.brand-logo {width:26.79cqw;height:auto;display:block;user-select:none;max-width:none}
+.brand-logo {width:26.79cqw;height:auto;display:block;user-select:none;max-width:none;transform-origin:center 65%}
+@media (hover:hover) and (pointer:fine) {
+  .brand-logo:hover {animation:logo-bounce 720ms cubic-bezier(.22,.75,.25,1) both}
+}
+@keyframes logo-bounce {
+  0%,100% {transform:translateY(0) scale(1) rotate(0)}
+  16% {transform:translateY(2px) scale(1.035,.955) rotate(-.6deg)}
+  38% {transform:translateY(-9px) scale(.975,1.045) rotate(1deg)}
+  65% {transform:translateY(1px) scale(1.018,.975) rotate(-.4deg)}
+  84% {transform:translateY(-2px) scale(.995,1.008)}
+}
 .brand-row {gap:.98cqw;white-space:nowrap}
 .tagline {
   padding:.52cqw 1.33cqw;border:clamp(1.5px,.174cqw,3px) solid var(--berry);background:var(--paper-pink);
@@ -76,8 +86,10 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .flower-box.aqua {background:var(--paper-blue)}
 .flower-box.pink {background:var(--paper-pink)}
 .page-fade {position:absolute;inset:22.75% 0 0;background:linear-gradient(180deg,transparent 69%,white 100%);z-index:1;pointer-events:none}
-.site-footer {background:white;position:relative;min-height:clamp(105px,7.35cqw,135px);display:flex;flex-direction:column;justify-content:center;padding-left:5.15%;font-size:clamp(8px,.694cqw,12px);letter-spacing:-.04em;line-height:1.15;pointer-events:none}
-.site-footer strong {font-weight:500}
+.site-footer {background:white;position:relative;min-height:clamp(48px,4.2cqw,72px);display:flex;flex-direction:column;justify-content:flex-end;padding:8px 5.15% 10px;font-size:clamp(8px,.694cqw,12px);letter-spacing:-.04em;line-height:1.15}
+.site-footer time {font-variant-numeric:tabular-nums}
+.site-footer a {font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.site-footer a:hover {color:#b85b75}
 .sticker {position:absolute;padding:0;border:0;background:none;touch-action:none;cursor:grab;display:block;line-height:0;user-select:none;transform-origin:center}
 .sticker-treble {left:9.65%;top:18.8%;width:9.722cqw}
 .sticker-note {left:84.1%;top:14.55%;width:12.44cqw}
@@ -141,7 +153,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .sticker-star-big {left:10%;top:64%;width:8cqw}
   .sticker-star-small {left:20%;top:69%;width:6cqw}
   .player-wrap {width:50%;min-width:185px;max-width:270px;right:3%;bottom:clamp(14px,2.4vh,24px)}
-  .site-footer {min-height:90px;padding-left:5%;font-size:10px}
+  .site-footer {min-height:48px;padding-left:5%;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:0.01ms!important;transition-duration:0.01ms!important}
