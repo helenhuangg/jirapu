@@ -52,6 +52,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   position:absolute;left:47.9%;top:31.5%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;gap:1.62cqw;z-index:2;
 }
+.brand-logo-button {display:block;padding:0;border:0;background:transparent;line-height:0;transform-origin:center 65%}
 .brand-logo {width:26.79cqw;height:auto;display:block;user-select:none;max-width:none;transform-origin:center 65%}
 @media (hover:hover) and (pointer:fine) {
   .brand-logo:hover {animation:logo-bounce 720ms cubic-bezier(.22,.75,.25,1) both}
@@ -197,3 +198,8 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 }
 @keyframes entrance-fallback-wipe {from{clip-path:circle(0vmax at 50% 50%)}to{clip-path:circle(150vmax at 50% 50%)}}
 @keyframes entrance-fallback-show {from{opacity:0}to{opacity:1}}
+
+/* Rounded SVG ink-wipe; outside the route shell so it never remounts the player. */
+.page-wipe {position:fixed;inset:0;width:100%;height:100%;z-index:1000;overflow:hidden;visibility:hidden;pointer-events:none}
+.page-wipe[data-active="true"] {visibility:visible;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.page-wipe{display:none!important}}

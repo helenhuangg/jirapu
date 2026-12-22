@@ -5,10 +5,12 @@ import MusicPlayer from "./music-player";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import gsap from "gsap";
 import {preloadSfx} from "@/lib/sfx";
+import {usePageWipe} from "./page-wipe";
 
 const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId}:{children:React.ReactNode;playlistId:string}) {
   const path=usePathname();
+  const wipe=usePageWipe(path);
   const [now,setNow]=useState("");
   const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
@@ -78,11 +80,12 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     const interval=setInterval(update,1000);
     return ()=>clearInterval(interval);
   },[]);
-  return <div className="site-shell relative isolate overflow-hidden">
+  return <>
+  <div className="site-shell relative isolate overflow-hidden">
     <div className={`site-viewport${path==="/commissions"?" is-commissions":""}`} ref={viewportRef} data-intro="pending">
     <header className="site-header" data-scroll-hidden={path==="/commissions"&&headerHidden}>
       <nav aria-label="Main navigation" className="flex items-center justify-center">
-        {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
+        {links.map(([label,href])=><Link key={href} href={href} onClick={event=>wipe.navigate(event,href)} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
       </nav>
     </header>
     {children}
@@ -94,4 +97,6 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
       <div>Made with lots of love by <a href="https://helens.design" target="_blank" rel="noopener noreferrer">Helen</a></div>
     </footer>
   </div>
+  {wipe.overlay}
+  </>
 }
