@@ -37,7 +37,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
       if(logo)intro.to(logo,{"--entrance-y":"0px","--entrance-scale":1,opacity:1,duration:1.05,ease:"elastic.out(1,0.64)"},.36);
       if(header)intro.to(header,{yPercent:0,opacity:1,duration:.64,ease:"power3.out",clearProps:"transform,opacity"},.74);
       if(boxes.length)intro.to(boxes,{"--entrance-y":"0px",opacity:1,duration:.62,stagger:.075,ease:"back.out(1.7)"},.95);
-      if(stickers.length)intro.to(stickers,{"--entrance-scale":1,opacity:1,duration:.65,stagger:.105,ease:"back.out(2.1)"},1.12);
+      if(stickers.length)intro.to(stickers,{"--entrance-scale":1,opacity:1,duration:.36,stagger:.045,ease:"back.out(2.35)"},1.06);
       if(player)intro.to(player,{opacity:1,duration:.34,ease:"power2.out"},1.55);
       viewport.dataset.intro="running";
     },viewport);
