@@ -1,0 +1,27 @@
+// Snapshot of the public Spotify playlist "zzz" (23 tracks), in playlist order.
+// This can later be replaced by Sanity-managed track records.
+export const musicQueue = [
+  { id: "71kC79VjhOrFpLcPE8JMFw", title: "Mirror", artist: "FIESTAR" },
+  { id: "6XkJZduRsBmjjOCrilV9Io", title: "Touch", artist: "miss A" },
+  { id: "2rO1OMbLrfKIkqrqcATv3u", title: "Pepe", artist: "CLC" },
+  { id: "2UIXAxLWIPM6ALPGCeeXfH", title: "One way love", artist: "HYOLYN" },
+  { id: "22AXYKE5nMDlLsnw48GYhj", title: "Fantasy", artist: "Fei" },
+  { id: "0c2jXQQisMjsjmFq0EygnF", title: "용기", artist: "S.E.S." },
+  { id: "2oFbMd0TcgUm7Df4Sx16h9", title: "Uncover", artist: "LOOΠΔ / ODD EYE CIRCLE" },
+  { id: "1jbHCJ8EtvoKfMMYy3bAlN", title: "Mamma Mia", artist: "KARA" },
+  { id: "26K21MUaPDTnzHqtiiffFv", title: "Eclipse", artist: "LOONA" },
+  { id: "40gUfKHwCNLpXowFN9Hvsu", title: "Alone", artist: "SISTAR" },
+  { id: "63gCdrDtZlt1PMIGrzYEqt", title: "Love Options", artist: "BESTie" },
+  { id: "5cAsy4oXqZCemP9r7va8Ub", title: "I Choose You", artist: "f5ve" },
+  { id: "36qXU2yyq1JtGp05omV7bu", title: "GPT", artist: "STAYC" },
+  { id: "3BWXNAPGGWhCJwsOFolnBB", title: "Delulu", artist: "KiiiKiii" },
+  { id: "7iea4HvjK3AkOajKDUUR2Z", title: "Confused", artist: "AOA" },
+  { id: "2bAQsNqdo62T8akkIvWzGl", title: "RUDE!", artist: "Hearts2Hearts" },
+  { id: "1dyMRzKZMakJqmOnsUUZ9X", title: "Hot Summer", artist: "f(x)" },
+  { id: "6hQZn0khzhIZmMQ2erzx6q", title: "LOVE", artist: "Brown Eyed Girls" },
+  { id: "6uosenLUNFZtOIih5T0qfV", title: "LOVE ATTACK", artist: "RESCENE" },
+  { id: "4Byc2Hr86k9zFxaTfDlZvm", title: "Love Me More", artist: "Apink" },
+  { id: "3Fse9qXqMNey4TL5mLy8IF", title: "KISS N TELL", artist: "aespa" },
+  { id: "56OhfmcHVTQZA6OjjgIbx5", title: "Save Room For Us", artist: "Tinashe, MAKJ" },
+  { id: "0PLJ8yOxocpIiRlo20Bp0f", title: "Get ‘Em Girls", artist: "KARLEE GIRL" },
+] as const;
