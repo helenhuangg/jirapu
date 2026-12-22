@@ -52,3 +52,9 @@ When changing the Spotify playlist, replace the ordered track entries as well.
 The original commissions title artwork is retained for "Terms of Service";
 other heading text uses styled live lettering. Empty camera photos use the
 original illustrations; upload new photos to replace them.
+
+Home sticker images and the commission character illustration are optional
+image fields in Studio. Clear an upload to restore the original asset.
+The five homepage sticker slots retain their positions and aspect ratios;
+on mobile they are static, while desktop users can still drag them.
+Use transparent PNG or WebP files for the sticker look.

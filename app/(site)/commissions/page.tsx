@@ -19,7 +19,7 @@ function CommissionCard({title, entries, tone}: {title: string; entries: {title:
 }
 
 export default async function CommissionsPage() {
-  const {commissions:c}=await getSiteContent();
+  const {commissions:c,commissionArt}=await getSiteContent();
   return <CommissionEntrance>
     <div className="commission-intro">
       <h1>{c.heading==="Terms of Service"?<span className="title-sticker-art"><img src="/assets/commission-heading.png" alt="Terms of Service" draggable={false} width={712} height={196}/><img className="title-lettering" src="/assets/commission-lettering.png" alt="" aria-hidden="true" width={654} height={135} draggable={false}/></span>:<span className="title-sticker-art cms-title">{c.heading}</span>}</h1>
@@ -33,7 +33,7 @@ export default async function CommissionsPage() {
     <div className="commission-layout">
       <aside className="commission-character">
         <div className="commission-character-art" tabIndex={0} aria-describedby="commission-speech">
-          <img src="/assets/commission-character.png" alt="Jirapu Kei character illustration" width={517} height={517} draggable={false}/>
+          <img src={commissionArt.src} alt={commissionArt.alt} width={517} height={517} draggable={false}/>
           <span id="commission-speech" className="commission-speech">{c.speech}</span>
         </div>
       </aside>

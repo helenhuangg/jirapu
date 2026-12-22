@@ -45,3 +45,14 @@ export function safeLink(url:unknown):string {
   if(typeof url!=="string")return "";
   try{const parsed=new URL(url);return ["https:","http:"].includes(parsed.protocol)?parsed.href:"";}catch{return ""}
 }
+
+// Fixed artwork slots keep the design layout independent of uploaded images.
+export const homeStickerSlots=[
+  {id:"treble",field:"stickerTreble",title:"Top-left sticker (treble clef)",label:"Top-left sticker",src:"/assets/treble.png",width:168,height:269},
+  {id:"star-big",field:"stickerStarBig",title:"Lower-left large sticker (star)",label:"Lower-left large sticker",src:"/assets/star-big.png",width:66,height:68},
+  {id:"star-small",field:"stickerStarSmall",title:"Lower-left small sticker (star)",label:"Lower-left small sticker",src:"/assets/star-small.png",width:47,height:48},
+  {id:"note",field:"stickerNote",title:"Top-right sticker (music note)",label:"Top-right sticker",src:"/assets/note.png",width:215,height:302},
+  {id:"character",field:"stickerCharacter",title:"Lower-right sticker (character)",label:"Lower-right sticker",src:"/assets/character.png",width:534,height:534},
+] as const;
+export type HomeSticker={id:string;label:string;src:string;mobileSrc?:string;width:number;height:number};
+export const defaultCommissionArt={src:"/assets/commission-character.png",alt:"Jirapu Kei character illustration"};

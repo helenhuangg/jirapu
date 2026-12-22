@@ -3,19 +3,12 @@ import DraggableSticker from "./sticker";
 import {playSfx} from "@/lib/sfx";
 import {useRef,type MouseEvent} from "react";
 
-const stickers = [
-  {id:"treble",label:"Treble clef sticker",src:"treble.png"},
-  {id:"star-big",label:"Large star sticker",src:"star-big.png"},
-  {id:"star-small",label:"Small star sticker",src:"star-small.png"},
-  {id:"note",label:"Music note sticker",src:"note.png"},
-  {id:"character",label:"Character sticker",src:"character.png"}
-] as const;
-import type {defaultHome} from "@/lib/content-defaults";
+import type {defaultHome,HomeSticker} from "@/lib/content-defaults";
 function SocialIcon({url,label,src,classes}:{url:string;label:string;src:string;classes:string}) {
   const image=<img src={src} alt={label} draggable={false}/>;
   return url?<a className={classes} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>{image}</a>:<div className={classes} title={label}>{image}</div>;
 }
-export default function Home({content}:{content:typeof defaultHome}) {
+export default function Home({content,stickers}:{content:typeof defaultHome;stickers:HomeSticker[]}) {
   const clickMotion=useRef<Animation|null>(null);
   function bounce(event:MouseEvent<HTMLButtonElement>) {
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
