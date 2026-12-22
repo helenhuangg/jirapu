@@ -6,17 +6,18 @@ import { playSfx } from "@/lib/sfx";
 // The additional artwork is temporary. Replace or extend this array when the
 // final camera photographs arrive; the controls and transitions stay the same.
 const photos = [
-  { src: "/assets/about-photo.png", alt: "Jirapu Kei close-up illustration", fit: "cover" },
-  { src: "/assets/commission-character.png", alt: "Jirapu Kei chibi illustration", fit: "contain" },
-  { src: "/assets/character.png", alt: "Jirapu Kei character illustration", fit: "contain" },
+  { src: "/assets/about-photo.png", alt: "Jirapu Kei close-up illustration", crop: "original" },
+  { src: "/assets/commission-character.png", alt: "Jirapu Kei chibi illustration", crop: "commission" },
+  { src: "/assets/character.png", alt: "Jirapu Kei character illustration", crop: "character" },
 ] as const;
 
 export default function AboutCamera() {
-  const [view,setView] = useState({ index:0, direction:1, sequence:0 });
+  const [view,setView] = useState({ index:0, previous:0, direction:1, sequence:0 });
   const navigate = (direction:1|-1) => {
     playSfx("select");
     setView(old=>({
       index:(old.index+direction+photos.length)%photos.length,
+      previous:old.index,
       direction,
       sequence:old.sequence+1,
     }));
@@ -30,9 +31,16 @@ export default function AboutCamera() {
       }}>
       <img className="camera-art" src="/assets/about-camera.png" width={484} height={477} alt="" draggable={false}/>
       <div className="camera-screen">
-        <img key={view.sequence} src={photo.src} alt={photo.alt} draggable={false}
-          className={view.sequence?"camera-photo camera-photo--changing":"camera-photo"}
-          data-direction={view.direction===1?"next":"previous"} data-fit={photo.fit}/>
+        {photos.map((picture,index)=>{
+          const active=index===view.index;
+          const previous=!active && index===view.previous;
+          return <div key={picture.src} className="camera-slide" data-active={active}
+            data-previous={previous} data-transition={active && view.sequence>0}
+            data-direction={view.direction===1?"next":"previous"} aria-hidden={!active}>
+            <img src={picture.src} alt={picture.alt} draggable={false}
+              className="camera-photo" data-crop={picture.crop}/>
+          </div>;
+        })}
       </div>
       <button type="button" className="camera-control camera-up" aria-label="Previous picture" onClick={()=>navigate(-1)}/>
       <button type="button" className="camera-control camera-down" aria-label="Next picture" onClick={()=>navigate(1)}/>
