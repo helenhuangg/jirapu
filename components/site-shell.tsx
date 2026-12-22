@@ -55,7 +55,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     return ()=>clearInterval(interval);
   },[]);
   return <div className="site-shell relative isolate overflow-hidden">
-    <div className="site-viewport" ref={viewportRef} data-intro="pending">
+    <div className={`site-viewport${path==="/commissions"?" is-commissions":""}`} ref={viewportRef} data-intro="pending">
     <header className="site-header">
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}

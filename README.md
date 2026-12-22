@@ -18,7 +18,7 @@ Open http://localhost:3000.
 - Vercel deployment compatible
 - Spotify embedded playlist with the iFrame API
 
-The home page uses individually exported Figma artwork. The other routes are intentionally blank. Sticker dragging is session-local and keyboard accessible (arrow keys to move, Home to reset).
+The home page uses individually exported Figma artwork. The commissions route contains the Figma pricing and terms of service design. Gallery and about are intentionally blank. Sticker dragging is session-local and keyboard accessible (arrow keys to move, Home to reset).
 
 ## Spotify
 
