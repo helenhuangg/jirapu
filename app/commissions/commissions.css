@@ -134,3 +134,32 @@
   75% {translate:0 2px;scale:.996;rotate:.12deg}
   100% {opacity:1;translate:0 0;scale:1;rotate:0deg}
 }
+
+@media (min-width:520px) and (max-width:1024px) {
+  .commissions-stage {padding:var(--content-title-offset) 0 90px}
+  .commission-intro {gap:12px}
+  .commission-intro h1 {width:clamp(270px,37cqw,350px)}
+  .commission-status-row {gap:9px;transform:none}
+  .commission-status,.commission-queue {font-size:13px;border-width:4px}
+  .commission-status span {padding:9px 14px}
+  .commission-queue {padding:8px}
+  .commission-layout {width:min(85%,850px);margin:35px auto 0;gap:30px}
+  .commission-character {padding-top:0}
+  .commission-character-art {width:min(100%,250px,55dvh);top:calc(50dvh - min(100cqw,250px,55dvh)/2)}
+  .commission-cards {gap:40px}
+  .commission-card {padding:25px;min-height:0}
+  .commission-card h2 {font-size:19px;margin-bottom:18px}
+  .commission-card-entries {gap:18px}
+  .commission-entry h3 {font-size:14px}
+  .commission-entry p {font-size:13px}
+}
+@media (min-width:520px) and (max-width:699px) {
+  .commission-layout {width:min(84%,385px);margin-top:25px;gap:25px}
+  .commission-character {width:min(66%,200px)}
+  .commission-character-art {position:relative;top:auto}
+}
+@media (min-width:700px) and (max-width:1024px) {
+  .commission-layout {display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:start}
+  .commission-character {align-self:stretch;width:100%}
+  .commission-character-art {position:sticky}
+}

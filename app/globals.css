@@ -281,3 +281,28 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .sticker[data-touch="true"].is-lifting .sticker-paper {transform:none;filter:none}
 .about-heading img {filter:url(#heading-blue-to-pink)}
 .commission-intro h1 img {filter:url(#heading-pink-to-blue)}
+
+/* Mid-size devices have their own density, rather than enlarging the phone
+   layout or shrinking the desktop canvas. */
+@media (min-width:520px) and (max-width:1024px) {
+  :root {--content-title-offset:clamp(22px,3.8cqw,38px)}
+  .site-header {height:46px;min-height:46px}
+  .site-header nav {gap:15px}
+  .site-header a,.site-header a.active {font-size:13px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+  .site-header .nav-label {line-height:1.15;padding:0 2px}
+  .hero-brand {width:90%;gap:13px}
+  .brand-logo {width:min(clamp(250px,31cqw,300px),44svh)}
+  .brand-row {--brand-font-size:clamp(11px,1.5cqw,13px);--brand-padding-y:6px;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tagline {padding-inline:11px;white-space:nowrap;height:var(--brand-control-size)}
+  .flower-box {width:var(--brand-control-size);height:var(--brand-control-size);flex:0 0 var(--brand-control-size)}
+  .sticker-treble {width:min(12cqw,100px);left:10%;top:18%}
+  .sticker-note {width:min(14cqw,115px);left:auto;right:8%;top:14%}
+  .sticker-star-big {width:min(5cqw,42px)}
+  .sticker-star-small {width:min(3.8cqw,29px)}
+  .sticker-character {left:auto;right:7%;top:60%;width:min(26cqw,220px,29svh)}
+  .player-wrap {width:clamp(190px,27cqw,245px);min-width:0;max-width:245px;right:3%;bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media (min-width:520px) and (max-width:1024px) and (max-height:500px) and (orientation:landscape) {
+  .brand-logo {width:min(31cqw,38svh,300px)}
+  .sticker-character {top:42%;width:min(22cqw,43svh,200px)}
+}

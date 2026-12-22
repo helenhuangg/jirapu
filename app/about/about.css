@@ -73,3 +73,26 @@
   .about-intro {margin-bottom:26px}
   .camera-control {min-width:24px;min-height:24px}
 }
+
+/* Compact tablet layout. Keep artwork capped independent of the viewport
+   and only use two columns when each column has comfortable space. */
+@media (min-width:520px) and (max-width:1024px) {
+  .about-stage {padding:var(--content-title-offset) 0 90px}
+  .about-heading {width:clamp(150px,20cqw,185px)}
+  .about-layout {width:min(84%,820px);margin:24px auto 0;gap:clamp(24px,4.5cqw,44px)}
+  .about-camera {width:min(100%,270px);margin-inline:auto}
+  .about-card {min-height:0;padding:28px;font-size:13px}
+  .about-intro {margin-bottom:22px}
+  .about-intro h2 {font-size:18px}
+  .about-details {gap:18px}
+  .camera-hint {margin-top:10px}
+}
+@media (min-width:520px) and (max-width:699px) {
+  .about-layout {width:min(82%,365px);margin-top:19px;gap:23px}
+  .about-camera {width:min(100%,240px)}
+  .about-card {padding:25px 28px}
+}
+@media (min-width:700px) and (max-width:1024px) {
+  .about-layout {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+  .about-card {min-height:310px}
+}
