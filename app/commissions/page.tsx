@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./commissions.css";
+import CommissionEntrance from "@/components/commission-entrance";
 
 export const metadata: Metadata = { title: "Commissions | Jirapu Kei" };
 
@@ -38,7 +39,7 @@ function CommissionCard({title, entries, tone}: {title: string; entries: {title:
 }
 
 export default function CommissionsPage() {
-  return <main className="commissions-stage" aria-label="Commissions">
+  return <CommissionEntrance>
     <div className="commission-intro">
       <h1><img src="/assets/commission-heading.png" alt="Terms of Service" draggable={false} width={712} height={196}/></h1>
       <div className="commission-status-row">
@@ -60,5 +61,5 @@ export default function CommissionsPage() {
         <CommissionCard title="TOS" entries={terms} tone="cream"/>
       </div>
     </div>
-  </main>;
+  </CommissionEntrance>;
 }

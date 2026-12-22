@@ -20,9 +20,6 @@
 .commission-intro {display:flex;flex-direction:column;align-items:center;gap:1.78cqw}
 .commission-intro h1 {margin:0;width:41.2cqw;line-height:0}
 .commission-intro h1 img {width:100%;height:auto;display:block;user-select:none;transform-origin:50% 65%}
-@media (prefers-reduced-motion:no-preference) {
-  .commission-intro h1 {animation:commission-title-in .85s .18s both}
-}
 @keyframes commission-title-in {
   0% {opacity:0;transform:translateY(22px) scale(.86,.82)}
   42% {opacity:1;transform:translateY(-8px) scale(1.045,1.075) rotate(-1.4deg)}
@@ -101,4 +98,42 @@
   .commission-card h2 {font-size:18px}
   .commission-entry h3 {font-size:14px}
   .commission-entry p {font-size:12px}
+}
+
+/* One-shot, springy commissions entrances. Independent translate/scale/rotate
+   leave the existing hover transforms and the character's sticky geometry intact. */
+@media (prefers-reduced-motion:no-preference) {
+  .commissions-stage[data-commission-motion="on"] :is(.commission-intro h1,.commission-status,.commission-queue,.commission-character-art,.commission-card):not([data-entered="true"]) {
+    opacity:0;
+  }
+  .commissions-stage[data-commission-motion="on"] .commission-intro h1[data-entered="true"] {animation:commission-title-in .85s .16s both}
+  .commission-status[data-entered="true"],.commission-queue[data-entered="true"] {
+    animation:commission-box-rise .68s cubic-bezier(.22,.75,.25,1) both;
+  }
+  .commission-status[data-initial="true"] {animation-delay:.30s}
+  .commission-queue[data-initial="true"] {animation-delay:.39s}
+  .commission-character-art[data-entered="true"] {animation:commission-character-pop .72s cubic-bezier(.22,.75,.25,1) both}
+  .commission-character-art[data-initial="true"] {animation-delay:.39s}
+  .commission-card[data-entered="true"] {animation:commission-card-rise .70s cubic-bezier(.22,.75,.25,1) both}
+  .commission-card[data-initial="true"] {animation-delay:.46s}
+}
+@keyframes commission-box-rise {
+  0% {opacity:0;translate:0 32px;scale:.92 .90;rotate:-1deg}
+  48% {opacity:1;translate:0 -6px;scale:1.025 1.055;rotate:.75deg}
+  68% {translate:0 2px;scale:1.02 .965;rotate:-.35deg}
+  85% {translate:0 -2px;scale:.997 1.015;rotate:.1deg}
+  100% {opacity:1;translate:0 0;scale:1;rotate:0deg}
+}
+@keyframes commission-character-pop {
+  0% {opacity:0;translate:0 24px;scale:.65;rotate:-6deg}
+  45% {opacity:1;translate:0 -8px;scale:1.06;rotate:2deg}
+  70% {translate:0 2px;scale:.975;rotate:-.7deg}
+  88% {translate:0 -1px;scale:1.01;rotate:.3deg}
+  100% {opacity:1;translate:0 0;scale:1;rotate:0deg}
+}
+@keyframes commission-card-rise {
+  0% {opacity:0;translate:0 48px;scale:.965;rotate:.65deg}
+  52% {opacity:1;translate:0 -7px;scale:1.014;rotate:-.3deg}
+  75% {translate:0 2px;scale:.996;rotate:.12deg}
+  100% {opacity:1;translate:0 0;scale:1;rotate:0deg}
 }
