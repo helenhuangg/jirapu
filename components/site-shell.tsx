@@ -44,7 +44,7 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
       const stickers=viewport.querySelectorAll(".sticker");
       const player=viewport.querySelector(".player-wrap");
       // Set every starting pose before showing the first frame.
-      const wipeOrigin=viewport.classList.contains("is-commissions")?"50% 50dvh":"50% 50%";
+      const wipeOrigin=viewport.matches(".is-commissions,.is-about")?"50% 50dvh":"50% 50%";
       gsap.set(viewport,{clipPath:`circle(0vmax at ${wipeOrigin})`});
       if(logo)gsap.set(logo,{"--entrance-y":"55px","--entrance-scale":.96,opacity:0});
       if(header)gsap.set(header,{yPercent:-105,opacity:0});
@@ -70,10 +70,10 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
     reduced.addEventListener("change",stopForReducedMotion);
     return ()=>{reduced.removeEventListener("change",stopForReducedMotion);context.revert();};
   },[]);
-  // On the scrollable commission route, reveal navigation on upward motion.
+  // On scrollable content routes, reveal navigation on upward motion.
   useEffect(()=>{
     setHeaderHidden(false);
-    if(path!=="/commissions")return;
+    if(path!=="/commissions" && path!=="/about")return;
     let lastY=Math.max(0,window.scrollY);
     let frame=0;
     const check=()=>{
@@ -92,8 +92,8 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
   },[path]);
   return <>
   <div className="site-shell relative isolate overflow-hidden">
-    <div className={`site-viewport${path==="/commissions"?" is-commissions":""}`} ref={viewportRef} data-intro="pending">
-    <header className="site-header" data-scroll-hidden={path==="/commissions"&&headerHidden}>
+    <div className={`site-viewport${path==="/commissions"?" is-commissions":path==="/about"?" is-about":""}`} ref={viewportRef} data-intro="pending">
+    <header className="site-header" data-scroll-hidden={(path==="/commissions"||path==="/about")&&headerHidden}>
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} onClick={event=>wipe.navigate(event,href)} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
       </nav>

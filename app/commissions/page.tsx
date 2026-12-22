@@ -27,8 +27,8 @@ const terms = [
 ];
 
 function CommissionCard({title, entries, tone}: {title: string; entries: {title: string; lines: string[]}[]; tone: "pink" | "cream"}) {
-  return <section className={`commission-card commission-card--${tone}`} aria-label={title}>
-    <svg className="commission-card-dots" aria-hidden="true"><rect width="100%" height="100%" rx="20" /></svg>
+  return <section className={`pastel-card commission-card commission-card--${tone}`} aria-label={title}>
+    <svg className="pastel-card-dots" aria-hidden="true"><rect width="100%" height="100%" rx="20" /></svg>
     <h2>{title}</h2>
     <div className="commission-card-entries">
       {entries.map(entry => <div className="commission-entry" key={entry.title}>

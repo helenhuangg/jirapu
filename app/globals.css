@@ -213,7 +213,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
    on narrow phones, including when the browser address bar expands or retracts. */
 @keyframes mobile-rise {from{opacity:.3;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
 @media (max-width:700px), (hover:none) and (pointer:coarse) {
-  .site-viewport:not(.is-commissions) {height:100svh}
+  .site-viewport:not(.is-commissions):not(.is-about) {height:100svh}
   .site-viewport[data-intro="pending"] {animation:none;clip-path:none}
   .site-viewport[data-intro="pending"] :is(.brand-logo,.site-header,.brand-row > *,.sticker,.player-wrap) {animation:none;opacity:1}
   .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:mobile-rise .32s ease-out both}
@@ -246,3 +246,16 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 @media (prefers-reduced-motion:reduce) {
   .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:none}
 }
+
+/* Shared pastel card system: solid interior, round dots and a soft outer edge. */
+.pastel-card {
+  position:relative;isolation:isolate;border:0;
+  background:rgb(var(--card-tint,249 215 224));
+  border-radius:clamp(17px,1.74cqw,30px);
+  padding:clamp(20px,2.083cqw,36px);
+  box-shadow:0 0 9px 5px rgb(var(--card-tint,249 215 224) / .95),
+    0 0 14px 10px rgb(255 255 255 / .96),
+    0 0 24px 14px rgb(255 255 255 / .58);
+}
+.pastel-card-dots {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible;pointer-events:none}
+.pastel-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
