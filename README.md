@@ -1,6 +1,6 @@
 # Jirapu Kei
 
-A Figma-based personal site with a striped paper canvas, interactive stickers, and a custom retro music-player shell connected to a Spotify playlist.
+commissioned website
 
 ## Local preview
 
