@@ -5,7 +5,7 @@ import MusicPlayer from "./music-player";
 import CursorTrail from "./cursor-trail";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import gsap from "gsap";
-import {preloadSfx} from "@/lib/sfx";
+import {preloadSfx,playSfx} from "@/lib/sfx";
 import {usePageWipe} from "./page-wipe";
 
 function FooterClock() {
@@ -91,11 +91,21 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
     return ()=>{window.removeEventListener("scroll",onScroll);if(frame)cancelAnimationFrame(frame);};
   },[path]);
   return <>
-  <div className="site-shell relative isolate overflow-hidden">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style={{position:"absolute"}}>
+    <defs>
+      <filter id="heading-blue-to-pink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="-0.106838 -3.847578 4.954416 0 0  0.508547 2.767806 -2.276353 0 0  0.329060 1.143875 -0.472934 0 0  0 0 0 1 0"/></filter>
+      <filter id="heading-pink-to-blue" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="6.886364 20.462121 -26.348485 0 0  -2.704545 -8.401515 12.106061 0 0  -1.750000 -6.083333 8.833333 0 0  0 0 0 1 0"/></filter>
+    </defs>
+  </svg>
+  <div className="site-shell relative isolate overflow-hidden" onPointerOver={event=>{
+    if(event.pointerType!=="mouse" && event.pointerType!=="pen")return;
+    const target=event.target instanceof Element?event.target.closest(".commission-status,.commission-queue,.tagline,.flower-box"):null;
+    if(target && !(event.relatedTarget instanceof Node && target.contains(event.relatedTarget)))playSfx("play");
+  }}>
     <div className={`site-viewport${path==="/commissions"?" is-commissions":path==="/about"?" is-about":""}`} ref={viewportRef} data-intro="pending">
     <header className="site-header" data-scroll-hidden={(path==="/commissions"||path==="/about")&&headerHidden}>
       <nav aria-label="Main navigation" className="flex items-center justify-center">
-        {links.map(([label,href])=><Link key={href} href={href} onClick={event=>wipe.navigate(event,href)} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
+        {links.map(([label,href])=><Link key={href} href={href} onClick={event=>{playSfx("video-game");wipe.navigate(event,href)}} aria-current={path===href?"page":undefined} className={path===href?"active":""}><span className="nav-label">{label}</span></Link>)}
       </nav>
     </header>
     {children}

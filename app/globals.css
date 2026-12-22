@@ -45,8 +45,8 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   -webkit-text-stroke:clamp(2px,.23cqw,3.8px) var(--berry);paint-order:stroke fill;
   padding:0 .29cqw;white-space:nowrap;transition:transform .16s ease,background .16s ease;
 }
-.site-header a.active {background:var(--berry);-webkit-text-stroke:0;padding:0 .29cqw}
-.site-header a:hover {transform:translateY(-1px);background:var(--berry);-webkit-text-stroke:0}
+.site-header a.active .nav-label {background:var(--berry);-webkit-text-stroke:0}
+@media (hover:hover) and (pointer:fine) { .site-header a:hover {transform:translateY(-1px)} .site-header a:hover .nav-label {background:var(--berry);-webkit-text-stroke:0} }
 .home-stage {position:absolute;inset:0;z-index:4;overflow:hidden}
 .blank-page {position:absolute;inset:0;z-index:4}
 .hero-brand {
@@ -65,11 +65,17 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   65% {transform:translateY(1px) scale(1.018,.975) rotate(-.4deg)}
   84% {transform:translateY(-2px) scale(.995,1.008)}
 }
-.brand-row {gap:.98cqw;white-space:nowrap}
+.brand-row {
+  --brand-font-size:clamp(9px,.926cqw,16px);
+  --brand-border:clamp(1.5px,.174cqw,3px);
+  --brand-padding-y:.52cqw;
+  --brand-control-size:calc(var(--brand-font-size) * 1.05 + 2 * var(--brand-padding-y) + 2 * var(--brand-border));
+  gap:.98cqw;white-space:nowrap
+}
 .tagline {
-  padding:.52cqw 1.33cqw;border:clamp(1.5px,.174cqw,3px) solid var(--berry);background:var(--paper-pink);
+  padding:var(--brand-padding-y) 1.33cqw;border:var(--brand-border) solid var(--berry);background:var(--paper-pink);
   border-radius:clamp(4px,.55cqw,9px);
-  color:white;letter-spacing:-.04em;font-size:clamp(9px,.926cqw,16px);line-height:1.05;
+  color:white;letter-spacing:-.04em;font-size:var(--brand-font-size);line-height:1.05;min-height:var(--brand-control-size);display:flex;align-items:center;justify-content:center;
   --text-outline:clamp(1px,.115cqw,1.9px);
   -webkit-text-stroke:0;
   /* A circular ring of shadows creates soft, rounded outline joins. */
@@ -92,7 +98,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
     calc(var(--text-outline) * 0.9239) calc(var(--text-outline) * -0.3827) 0 var(--berry);
 }
 .flower-box {
-  border:clamp(1.5px,.169cqw,2.9px) solid var(--berry);width:2.144cqw;aspect-ratio:1;
+  border:var(--brand-border) solid var(--berry);width:var(--brand-control-size);height:var(--brand-control-size);aspect-ratio:1;
   display:flex;align-items:center;justify-content:center;flex:none;padding:.112cqw;
   border-radius:30%;
 }
@@ -167,14 +173,15 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .player-status:empty {display:none}
 .player-status a {text-decoration:underline;pointer-events:auto}
 @media (max-width:700px) {
-  .site-header {height:60px}
+  .site-header {height:46px;min-height:46px}
   .site-header nav {gap:15px}
-  .site-header a {font-size:13px;padding:2px 3px}
+  .site-header a {font-size:13px;padding:0 6px;min-height:44px;display:flex;align-items:center;justify-content:center}
+  .site-header .nav-label {padding:0 2px;line-height:1.15}
   .hero-brand {gap:16px}
   .brand-logo {width:68cqw;max-width:380px}
   .brand-row {gap:8px}
-  .tagline {font-size:clamp(8px,2.3cqw,12px);padding:8px 9px}
-  .flower-box {width:22px;padding:1px}
+  .tagline {padding-inline:9px}
+  .flower-box {padding:1px}
   .sticker-treble {left:8%;top:15%;width:16cqw}
   .sticker-note {left:76%;top:12%;width:19cqw}
   .sticker-character {left:49%;top:56%;width:56cqw;max-width:340px}
@@ -217,12 +224,15 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .site-viewport:not(.is-commissions):not(.is-about) {height:100svh}
   .site-viewport[data-intro="pending"] {animation:none;clip-path:none}
   .site-viewport[data-intro="pending"] :is(.brand-logo,.site-header,.brand-row > *,.sticker,.player-wrap) {animation:none;opacity:1}
-  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:mobile-rise .32s ease-out both}
-  .site-viewport[data-intro="mobile"] .sticker {animation-delay:.045s}
+  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker-paper) {animation:mobile-rise .32s ease-out both}
+  .site-viewport[data-intro="mobile"] .sticker-paper {animation-delay:.045s}
   .page-wipe {display:none!important}
-  .sticker-paper {will-change:auto;transition:transform 140ms ease-out}
+  .sticker {transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+  .sticker-paper {will-change:auto;transition:none;transform:none;filter:none}
+  .sticker.is-lifting {scale:1.045}
+  .sticker[data-touch="true"] .sticker-paper {transition:none;filter:none}
   .sticker:hover:not(.is-lifting) .sticker-paper {transform:none;filter:none}
-  .sticker.is-lifting .sticker-paper {transform:rotate(var(--drag-angle)) scale(1.06);filter:none;will-change:transform}
+  .sticker.is-lifting .sticker-paper {transform:none;filter:none;will-change:auto}
   .sticker-paper.has-landed {animation:mobile-stick-drop .24s ease-out both}
   .music-shell {transition:width .2s ease-out}
   .player-status {top:auto;bottom:calc(100% + 5px);background:#fff9;border-radius:6px;padding-inline:4px}
@@ -230,12 +240,12 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 @keyframes mobile-stick-drop {0%{transform:scale(1.06)}55%{transform:scale(.98)}100%{transform:none}}
 @media (max-width:700px) {
   .site-header nav {gap:12px}
-  .site-header a,.site-header a.active {padding:10px 6px}
+  .site-header a,.site-header a.active {padding:0 6px}
   .hero-brand {width:94%;gap:12px}
   .brand-logo {width:min(72cqw,380px,42svh)}
-  .brand-row {width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:6px;white-space:normal}
-  .tagline {font-size:clamp(10px,2.65cqw,12px);padding:7px 8px;max-width:100%;text-align:center}
-  .flower-box {width:25px;height:25px;min-width:25px;min-height:25px;flex:0 0 25px;aspect-ratio:1 / 1}
+  .brand-row {--brand-font-size:clamp(10px,2.65cqw,12px);--brand-padding-y:7px;width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:6px;white-space:normal}
+  .tagline {padding-inline:8px;max-width:100%;white-space:nowrap;text-align:center;height:var(--brand-control-size)}
+  .flower-box {flex:0 0 var(--brand-control-size);aspect-ratio:1}
   .sticker-character {left:auto;right:5%;top:64%;width:min(43cqw,23svh,185px)}
   .player-wrap {bottom:max(14px,env(safe-area-inset-bottom));right:3%}
 }
@@ -245,7 +255,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .sticker-character {top:38%;width:min(26cqw,48svh)}
 }
 @media (prefers-reduced-motion:reduce) {
-  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:none}
+  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker-paper) {animation:none}
 }
 
 /* Shared pastel card system: solid interior, round dots and a soft outer edge. */
@@ -262,3 +272,12 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .pastel-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
 
 @media (max-width:700px) { :root { --content-title-offset:28px } }
+
+/* Mobile route slide uses one composited layer rather than repainting SVG dashes. */
+.mobile-page-slide {position:fixed;inset:0;z-index:1000;overflow:hidden;visibility:hidden;pointer-events:none}
+.mobile-page-slide[data-active="true"] {visibility:visible;pointer-events:auto}
+.mobile-page-slide > div {position:absolute;inset:-15% -8%;background:var(--paper-pink);border-radius:50% / 9%;will-change:transform;transform:translate3d(0,0,0)}
+@media (prefers-reduced-motion:reduce) {.mobile-page-slide{display:none!important}}
+.sticker[data-touch="true"].is-lifting .sticker-paper {transform:none;filter:none}
+.about-heading img {filter:url(#heading-blue-to-pink)}
+.commission-intro h1 img {filter:url(#heading-pink-to-blue)}
