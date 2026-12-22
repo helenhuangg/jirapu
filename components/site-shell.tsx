@@ -9,9 +9,10 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
   const path=usePathname();
   const [now,setNow]=useState("");
   useEffect(()=>{
-    const update=()=>setNow(new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date()));
+    const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
+    const update=()=>setNow(format.format(new Date()));
     update();
-    const interval=setInterval(update,30000);
+    const interval=setInterval(update,1000);
     return ()=>clearInterval(interval);
   },[]);
   return <div className="site-shell relative isolate overflow-hidden">
@@ -26,8 +27,8 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     <MusicPlayer playlistId={playlistId} />
     </div>
     <footer className="site-footer">
-      <div>{now||"Location/Time"}</div>
-      <div>Made with lots of love by <strong>Helen</strong></div>
+      <div><time>{now||"00:00:00"}</time></div>
+      <div>Made with lots of love by <a href="https://helens.design" target="_blank" rel="noopener noreferrer">Helen</a></div>
     </footer>
   </div>
 }
