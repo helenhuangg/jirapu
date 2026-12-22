@@ -6,8 +6,8 @@
   --berry: #8f3146;
   color-scheme: light;
 }
-@font-face {font-family: Allo;src:local("Allo Regular"),local("Allo-Regular");font-weight:400;font-display:swap}
-@font-face {font-family: Allo;src:local("Allo Medium"),local("Allo-Medium");font-weight:500 700;font-display:swap}
+@font-face {font-family: Allo;src:url("/fonts/Allo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face {font-family: Allo;src:url("/fonts/Allo-Medium.woff2") format("woff2");font-weight:500 700;font-display:swap}
 * {box-sizing:border-box}
 html,body {min-height:100%;margin:0}
 body {font-family:Allo,Arial,sans-serif;color:var(--berry);background:white}
