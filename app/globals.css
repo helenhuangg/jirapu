@@ -49,7 +49,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .home-stage {position:absolute;inset:0;z-index:4;overflow:hidden}
 .blank-page {position:absolute;inset:0;z-index:4}
 .hero-brand {
-  position:absolute;left:47.9%;top:31.5%;transform:translateX(-50%);
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;flex-direction:column;align-items:center;gap:1.62cqw;z-index:2;
 }
 .brand-logo-button {display:block;padding:0;border:0;background:transparent;line-height:0;transform-origin:center 65%}
@@ -169,7 +169,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .site-header {height:60px}
   .site-header nav {gap:15px}
   .site-header a {font-size:13px;padding:2px 3px}
-  .hero-brand {top:32%;left:50%;gap:16px}
+  .hero-brand {gap:16px}
   .brand-logo {width:68cqw;max-width:380px}
   .brand-row {gap:8px}
   .tagline {font-size:clamp(8px,2.3cqw,12px);padding:8px 9px}
