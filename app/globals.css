@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .flower-box.social {padding:clamp(3px,.28cqw,5px)}
 .flower-box.aqua {background:var(--paper-blue)}
 .flower-box.pink {background:var(--paper-pink)}
-.page-fade {position:absolute;inset:22.75% 0 0;background:linear-gradient(180deg,transparent 69%,white 100%);z-index:1;pointer-events:none}
+.page-fade {position:absolute;inset:22.75% 0 0;background:linear-gradient(180deg,transparent 82%,white 100%);z-index:1;pointer-events:none}
 .site-footer {background:white;position:relative;min-height:clamp(48px,4.2cqw,72px);display:flex;flex-direction:column;justify-content:flex-end;padding:8px 5.15% 10px;font-size:clamp(8px,.694cqw,12px);letter-spacing:-.04em;line-height:1.15}
 .site-footer time {font-variant-numeric:tabular-nums}
 .site-footer a {font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -148,6 +148,8 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .wheel-art {width:100%;height:100%;display:block;pointer-events:none}
 .wheel-control {position:absolute;background:none;border:0;padding:0;color:#d9d9d9;display:flex;align-items:center;justify-content:center}
 .wheel-control:hover {filter:brightness(.83)}
+.volume-up {top:2%;left:36%;width:28%;height:25%;font-size:5.8cqw;font-weight:400;line-height:1}
+.volume-down {bottom:2%;left:36%;width:28%;height:25%;font-size:5.8cqw;font-weight:400;line-height:1}
 .prev,.next {top:38%;height:25%;width:25%}
 .prev {left:1%}.next {right:1%}
 .prev img,.next img {width:62%;height:auto}
