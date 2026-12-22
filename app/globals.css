@@ -37,11 +37,11 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   background-position:0 0,calc(var(--dot-step-x) / 2) calc(var(--dot-step-y) / 2);
 }
 .site-header {
-  position:absolute;inset:0 0 auto;z-index:40;height:5.6713cqw;min-height:54px;
+  position:absolute;inset:0 0 auto;z-index:40;height:48px;min-height:48px;
   display:flex;align-items:center;justify-content:center;
   background:var(--paper-pink);
-  --stitch-height:clamp(3px,.32cqw,5.5px);
-  --stitch-spacing:clamp(13px,1.30cqw,23px);
+  --stitch-height:3px;
+  --stitch-spacing:clamp(13px,1.30cqw,18px);
 }
 .site-header::after {
   content:"";position:absolute;bottom:0;inset-inline:0;height:var(--stitch-height);
@@ -49,7 +49,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   background-position:center;background-size:var(--stitch-spacing) var(--stitch-height);background-repeat:repeat-x;
   pointer-events:none;
 }
-.site-header nav {gap:1.215cqw;padding-bottom:.25cqw}
+.site-header nav {gap:clamp(15px,1.215cqw,22px);padding-bottom:3px}
 .site-header a {
   color:white;font-weight:500;font-size:clamp(10px,.926cqw,16px);letter-spacing:-.04em;line-height:1.14;text-decoration:none;
   -webkit-text-stroke:clamp(2px,.23cqw,3.8px) var(--berry);paint-order:stroke fill;
