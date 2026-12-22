@@ -1,1 +1,5 @@
-export default function BlankPage() {return <main aria-label="gallery" className="blank-page" />}
+import { redirect } from "next/navigation";
+
+export default function RemovedGallery() {
+  redirect("/");
+}

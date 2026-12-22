@@ -81,11 +81,11 @@
 .commission-card-dots {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible;pointer-events:none}
 .commission-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
 .commission-card--cream {--card-tint:255 250 225}
-.commission-card h2 {font-size:clamp(20px,1.6cqw,29px);font-weight:700;margin:0 0 clamp(17px,1.85cqw,32px)}
+.commission-card h2 {font-size:clamp(18px,1.4cqw,24px);font-weight:700;margin:0 0 clamp(17px,1.85cqw,32px)}
 .commission-card-entries {display:flex;flex-direction:column;gap:clamp(18px,1.85cqw,32px);width:100%}
 .commission-entry {display:flex;flex-direction:column;gap:clamp(4px,.405cqw,7px)}
-.commission-entry h3 {font-size:clamp(16px,1.23cqw,21px);font-weight:600;color:#b71955;margin:0}
-.commission-entry p {font-size:clamp(15px,1.12cqw,19px);margin:0}
+.commission-entry h3 {font-size:clamp(14px,1.07cqw,18px);font-weight:600;color:#b71955;margin:0}
+.commission-entry p {font-size:clamp(13px,.98cqw,16px);margin:0}
 @media (max-width:900px) {
   .commission-layout {width:76%;margin-inline:auto;gap:5cqw}
 }
@@ -102,9 +102,9 @@
   .commission-character-art {position:relative;top:auto;width:100%}
   .commission-cards {width:100%;gap:42px}
   .commission-card {padding:26px 24px}
-  .commission-card h2 {font-size:21px}
-  .commission-entry h3 {font-size:16px}
-  .commission-entry p {font-size:15px}
+  .commission-card h2 {font-size:19px}
+  .commission-entry h3 {font-size:15px}
+  .commission-entry p {font-size:14px}
 }
 
 /* One-shot, springy commissions entrances. Independent translate/scale/rotate

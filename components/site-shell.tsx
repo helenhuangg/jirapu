@@ -8,7 +8,7 @@ import gsap from "gsap";
 import {preloadSfx} from "@/lib/sfx";
 import {usePageWipe} from "./page-wipe";
 
-const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
+const links = [["home","/"],["commissions","/commissions"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId,trailAssets}:{children:React.ReactNode;playlistId:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
