@@ -9,7 +9,7 @@ const sections=[
 ] as const;
 const singletonTypes=new Set<string>(sections.map(([type])=>type));
 export const config=projectId?defineConfig({
-  name:"jirapu",title:"Jirapu — Content Studio",projectId,dataset,basePath:"/studio",
+  name:"jirapu",title:"jira pu",projectId,dataset,basePath:"/studio",
   plugins:[structureTool({structure:S=>S.list().title("Website content").items(sections.map(([type,title])=>S.listItem().title(title).id(type).child(S.document().schemaType(type).documentId(type).initialValueTemplate(type).title(title))))})],
   schema:{types:schemaTypes},
   document:{newDocumentOptions:options=>options.filter(option=>!singletonTypes.has(option.templateId)),actions:(actions,context)=>singletonTypes.has(context.schemaType)?actions.filter(a=>a.action!=="duplicate"&&a.action!=="delete"):actions},
