@@ -17,7 +17,7 @@ export default async function AboutPage() {
           <h2>{a.heading}</h2>
           <p>{a.pronouns}</p>
         </div>
-        <dl className="about-details">
+        <dl className="about-details" tabIndex={0} aria-label="About description">
           {a.sections.map(({label,text},index)=><div key={index}>
             <dt>{label}</dt><dd>{text}</dd>
           </div>)}

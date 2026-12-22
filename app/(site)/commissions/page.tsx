@@ -9,7 +9,7 @@ function CommissionCard({title, entries, tone}: {title: string; entries: {title:
   return <section className={`pastel-card commission-card commission-card--${tone}`} aria-label={title}>
     <svg className="pastel-card-dots" aria-hidden="true"><rect width="100%" height="100%" rx="20" /></svg>
     <h2>{title}</h2>
-    <div className="commission-card-entries">
+    <div className="commission-card-entries" tabIndex={0} aria-label={title+" content"}>
       {entries.map((entry,index) => <div className="commission-entry" key={index}>
         <h3>{entry.title}</h3>
         {entry.lines.length > 0 && <div>{entry.lines.map((line, index) => <p key={index}>{line}</p>)}</div>}

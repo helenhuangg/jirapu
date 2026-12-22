@@ -114,3 +114,16 @@
 @media (prefers-reduced-motion:reduce) {
   .camera-body[data-show-hint="true"] :is(.camera-up,.camera-down)::before {animation:none}
 }
+
+/* Match the commissions spread's desktop viewport rhythm. */
+@media (min-width:960px) and (min-height:600px) and (hover:hover) and (pointer:fine) {
+  .site-viewport.is-about {height:100svh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+  .is-about .site-header {flex:none}
+  .about-stage {flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(12px,2.6vh,28px) 0 clamp(24px,4.2vh,42px)}
+  .about-heading {flex:none;width:min(17.42cqw,220px,29vh)}
+  .about-layout {flex:1;min-height:0;margin:clamp(14px,3vh,32px) auto 0;grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(28px,6cqw,88px)}
+  .about-camera {width:min(100%,42vh,380px);margin:auto;min-height:0}
+  .about-card {min-height:0;max-height:100%;padding:clamp(24px,4vh,48px) clamp(25px,4cqw,65px);justify-content:center}
+  .about-intro {flex:none;margin-bottom:clamp(18px,3vh,30px)}
+  .about-details {min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#8f31464d transparent;gap:clamp(16px,2.6vh,30px);padding-inline:3px;overflow-wrap:anywhere}
+}
