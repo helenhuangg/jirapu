@@ -1,2 +1,2 @@
-Place the original Object.webp and Object-1.webp through Object-15.webp files here.
-The next deployment automatically rotates through these instead of the fallback site stickers.
+Original pastel cursor trail images from the supplied cursor-jiravu assets.
+The site supports Object.png and Object-1.png through Object-15.png, or equivalent WebP files.

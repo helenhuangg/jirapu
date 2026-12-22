@@ -9,9 +9,11 @@ export const metadata: Metadata = {
   title: "Jirapu Kei",
   description: "Marvel Rivals modder & multi-media artist",
 };
-const objectNames = ["Object.webp", ...Array.from({length: 15}, (_, i) => `Object-${i + 1}.webp`)];
-const customTrail = objectNames.filter(name => existsSync(join(process.cwd(), "public", "cursor-trail", name)))
-  .map(name => `/cursor-trail/${name}`);
+const objectNames = ["Object", ...Array.from({length: 15}, (_, i) => `Object-${i + 1}`)];
+const customTrail = objectNames.flatMap(name => {
+  const file = [`${name}.webp`, `${name}.png`].find(file => existsSync(join(process.cwd(), "public", "cursor-trail", file)));
+  return file ? [`/cursor-trail/${file}`] : [];
+});
 const trailAssets = customTrail.length ? customTrail : [
   "/assets/flower.png", "/assets/star-big.png", "/assets/note.png",
   "/assets/star-small.png", "/assets/treble.png",
