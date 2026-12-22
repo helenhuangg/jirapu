@@ -4,7 +4,7 @@ import SiteShell from "@/components/site-shell";
 import {getSiteContent} from "@/lib/site-content";
 
 export const metadata: Metadata = {
-  title: "Jirapu Kei",
+  title: "꒰১ jirapu ໒꒱",
   description: "Marvel Rivals modder & multi-media artist",
   metadataBase: new URL("https://jirapu.vercel.app"),
   icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },

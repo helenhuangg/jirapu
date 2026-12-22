@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
 import "./commissions.css";
 import {getSiteContent} from "@/lib/site-content";
 import CommissionEntrance from "@/components/commission-entrance";
 
-export const metadata: Metadata = { title: "Commissions | Jirapu Kei" };
 
 function CommissionCard({title, entries, tone}: {title: string; entries: {title: string; lines: string[]}[]; tone: "pink" | "cream"}) {
   return <section className={`pastel-card commission-card commission-card--${tone}`} aria-label={title}>

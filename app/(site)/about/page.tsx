@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
 import {getSiteContent} from "@/lib/site-content";
 import AboutCamera from "@/components/about-camera";
 import "./about.css";
 
-export const metadata: Metadata = { title: "About | Jirapu Kei" };
 
 export default async function AboutPage() {
   const {about:a,photos}=await getSiteContent();

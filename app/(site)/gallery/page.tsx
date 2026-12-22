@@ -1,9 +1,7 @@
-import type {Metadata} from "next";
 import {getSiteContent} from "@/lib/site-content";
 import "./gallery.css";
 import GalleryEntrance from "@/components/gallery-entrance";
 
-export const metadata:Metadata={title:"Gallery | Jirapu Kei"};
 
 export default async function GalleryPage(){
   const {gallery}=await getSiteContent();
