@@ -163,3 +163,6 @@
   .commission-character {align-self:stretch;width:100%}
   .commission-character-art {position:sticky}
 }
+.commission-queue[href] {cursor:pointer;text-decoration:none}
+.cms-title {text-align:center;font:700 clamp(30px,4.3cqw,68px)/1.2 "Brush Script MT","Snell Roundhand",cursive;color:var(--paper-blue);-webkit-text-stroke:3px var(--berry);paint-order:stroke fill;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 4px 1px #8f314633);overflow-wrap:anywhere}
+.commission-entry p,.about-details dd {white-space:pre-line;overflow-wrap:anywhere}

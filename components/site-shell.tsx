@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
+import type {MusicTrack} from "@/lib/content-defaults";
 import MusicPlayer from "./music-player";
 import CursorTrail from "./cursor-trail";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
@@ -8,19 +9,19 @@ import gsap from "gsap";
 import {preloadSfx,playSfx} from "@/lib/sfx";
 import {usePageWipe} from "./page-wipe";
 
-function FooterClock() {
+function FooterClock({timezone}:{timezone:string}) {
   const [now,setNow]=useState("");
   useEffect(()=>{
-    const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
+    const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short",timeZone:timezone==="local"?undefined:timezone});
     const update=()=>setNow(format.format(new Date()));
     update();
     const interval=setInterval(update,1000);
     return ()=>clearInterval(interval);
-  },[]);
+  },[timezone]);
   return <time>{now||"00:00:00"}</time>;
 }
 const links = [["home","/"],["commissions","/commissions"],["about","/about"]] as const;
-export default function SiteShell({children,playlistId,trailAssets}:{children:React.ReactNode;playlistId:string;trailAssets:string[]}) {
+export default function SiteShell({children,playlistId,tracks,timezone,trailAssets}:{children:React.ReactNode;playlistId:string;tracks:MusicTrack[];timezone:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
   const [headerHidden,setHeaderHidden]=useState(false);
@@ -110,10 +111,10 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
     </header>
     {children}
     <div className="page-fade" aria-hidden="true" />
-    <MusicPlayer playlistId={playlistId} />
+    <MusicPlayer key={playlistId+tracks.map(t=>t.id).join(",")} playlistId={playlistId} tracks={tracks} />
     </div>
     <footer className="site-footer">
-      <div><FooterClock /></div>
+      <div><FooterClock timezone={timezone} /></div>
       <div>Made with lots of love by <a href="https://helens.design" target="_blank" rel="noopener noreferrer">Helen</a></div>
     </footer>
   </div>

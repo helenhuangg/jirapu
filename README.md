@@ -1,6 +1,6 @@
 # Jirapu Kei
 
-commissioned website
+A Figma-based personal site with a striped paper canvas, interactive stickers, and a custom retro music-player shell connected to a Spotify playlist.
 
 ## Local preview
 
@@ -35,3 +35,20 @@ Import the GitHub repo into Vercel; select the Next.js preset and configure any 
 ## Artwork / font
 
 Original artwork from the supplied Figma design, individually exported as transparent PNG layers. The design uses local Allo where installed; an Arial fallback is included. A licensed webfont can be added if provided.
+
+## Editing content with Sanity
+
+Create a free Sanity project with a public `production` dataset. Set
+`NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in Vercel
+and redeploy. In Sanity Manage → API → CORS origins, allow
+`https://jirapu.vercel.app` with credentials (and your local development
+origin if needed). No write token is needed; Studio uses Sanity authentication.
+
+Visit `/studio` and sign in with an authorized Sanity account. The five
+content sections have the existing website values as defaults. Publish each
+section to make it live; the public site refreshes cached content within about
+a minute. Design, motion, sticker positions, and playback controls remain code.
+When changing the Spotify playlist, replace the ordered track entries as well.
+The original commissions title artwork is retained for "Terms of Service";
+other heading text uses styled live lettering. Empty camera photos use the
+original illustrations; upload new photos to replace them.

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { musicQueue } from "@/lib/music-queue";
+import type {MusicTrack} from "@/lib/content-defaults";
 import { playSfx } from "@/lib/sfx";
 
 type Playback = {
@@ -33,13 +33,11 @@ declare global {
     spotifyIframeApi?: SpotifyApi;
   }
 }
-const normalOrder = musicQueue.map((_, i) => i);
-const uriFor = (index: number) => `spotify:track:${musicQueue[index].id}`;
 function clock(ms: number) {
   const seconds = Math.floor(Math.max(0, ms) / 1000);
   return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
 }
-function shuffleRest(current: number) {
+function shuffleRest(current: number, normalOrder:number[]) {
   const rest = normalOrder.filter(i => i !== current);
   for (let i = rest.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -48,7 +46,9 @@ function shuffleRest(current: number) {
   return [current, ...rest];
 }
 
-export default function MusicPlayer({ playlistId }: { playlistId: string }) {
+export default function MusicPlayer({ playlistId,tracks }: { playlistId: string;tracks:MusicTrack[] }) {
+  const normalOrder=tracks.map((_,i)=>i);
+  const uriFor=(i:number)=>`spotify:track:${tracks[i].id}`;
   const embedHost = useRef<HTMLDivElement>(null);
   const playerRef = useRef<HTMLElement>(null);
   const [touchExpanded, setTouchExpanded] = useState(false);
@@ -81,7 +81,7 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   const [repeat, setRepeat] = useState(false);
   const [status, setStatus] = useState("");
   const isPlaying = !!playback && !playback.isPaused;
-  const track = musicQueue[index];
+  const track = tracks[index];
 
   function selectTrack(next: number, play: boolean) {
     const c = controller.current;
@@ -199,7 +199,7 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   function toggleShuffle() {
     const enabled = !shuffleEnabled.current;
     shuffleEnabled.current = enabled;
-    order.current = enabled ? shuffleRest(currentIndex.current) : [...normalOrder];
+    order.current = enabled ? shuffleRest(currentIndex.current,normalOrder) : [...normalOrder];
     setShuffle(enabled);
   }
   function toggleRepeat() {

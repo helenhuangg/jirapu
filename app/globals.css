@@ -315,3 +315,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .site-header a {-webkit-text-stroke:2.8px var(--berry)}
   .site-header a.active .nav-label {-webkit-text-stroke:0}
 }
+
+/* Content-managed bios may wrap without stretching the square icon buttons. */
+.tagline {white-space:normal;text-align:center;height:auto;max-width:min(65cqw,580px);overflow-wrap:anywhere}
+@media(max-width:700px){.tagline{max-width:100%}}

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import {existsSync} from "node:fs";
 import {join} from "node:path";
-import "./globals.css";
+import "../globals.css";
 import SiteShell from "@/components/site-shell";
-import {getPlaylistId} from "@/lib/supabase";
+import {getSiteContent} from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Jirapu Kei",
@@ -24,6 +24,6 @@ const trailAssets = customTrail.length ? customTrail : [
 ];
 
 export default async function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
-  const playlistId=await getPlaylistId();
-  return <html lang="en"><body><SiteShell playlistId={playlistId} trailAssets={trailAssets}>{children}</SiteShell></body></html>;
+  const {playlistId,tracks,footer}=await getSiteContent();
+  return <html lang="en"><body><SiteShell playlistId={playlistId} tracks={tracks} timezone={footer.timezone} trailAssets={trailAssets}>{children}</SiteShell></body></html>;
 }
