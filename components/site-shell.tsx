@@ -4,6 +4,7 @@ import {usePathname} from "next/navigation";
 import MusicPlayer from "./music-player";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import gsap from "gsap";
+import {preloadSfx} from "@/lib/sfx";
 
 const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId}:{children:React.ReactNode;playlistId:string}) {
@@ -11,6 +12,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
   const [now,setNow]=useState("");
   const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{preloadSfx();},[]);
   useLayoutEffect(()=>{
     const viewport=viewportRef.current;
     if(!viewport)return;

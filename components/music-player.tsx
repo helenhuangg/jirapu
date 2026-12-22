@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { musicQueue } from "@/lib/music-queue";
+import { playSfx } from "@/lib/sfx";
 
 type Playback = {
   isPaused: boolean;
@@ -173,6 +174,7 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   }, []);
 
   function togglePlay() {
+    playSfx("play");
     if (!controller.current || !isReady.current) {
       pendingPlay.current = true;
       setStatus("Connecting to Spotify…");
@@ -211,8 +213,8 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
         <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
         <button disabled className="volume-up wheel-control" aria-label="Volume up (use device volume)" title="Use your device volume">+</button>
         <button disabled className="volume-down wheel-control" aria-label="Volume down (use device volume)" title="Use your device volume">−</button>
-        <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => step(-1)}><img src="/assets/previous.png" alt="" /></button>
-        <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => step(1)}><img src="/assets/next.png" alt="" /></button>
+        <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => { playSfx("select"); step(-1); }}><img src="/assets/previous.png" alt="" /></button>
+        <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => { playSfx("select"); step(1); }}><img src="/assets/next.png" alt="" /></button>
         <button className="play-wheel wheel-control" aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
           <img src="/assets/button.png" alt="" /><span className={isPlaying ? "pause-mark" : "play-mark"} aria-hidden="true" />
         </button>

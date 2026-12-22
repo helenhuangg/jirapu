@@ -1,6 +1,8 @@
 "use client";
 import {useRef,useState,type PointerEvent,type KeyboardEvent} from "react";
 
+import {playSfx} from "@/lib/sfx";
+
 type Offset={x:number,y:number};
 type Drag={pointerX:number,pointerY:number,origin:Offset,width:number,height:number,lastX:number};
 let topLayer=5;
@@ -30,6 +32,7 @@ export default function DraggableSticker({id,label,src}:{id:string,label:string,
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current={pointerX:e.clientX,pointerY:e.clientY,origin:offset,width:stage.clientWidth,height:stage.clientHeight,lastX:e.clientX};
     setStack(++topLayer);setLifting(true);setAngle(-3);
+    playSfx("pop");
   }
   function move(e:PointerEvent<HTMLButtonElement>){
     const d=drag.current;if(!d)return;
@@ -40,6 +43,7 @@ export default function DraggableSticker({id,label,src}:{id:string,label:string,
   function finish(e:PointerEvent<HTMLButtonElement>){
     if(!drag.current)return;
     drag.current=null;setLifting(false);setAngle(0);setDrop(n=>n+1);
+    playSfx("blop");
     if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);
   }
   function keyMove(e:KeyboardEvent<HTMLButtonElement>){
