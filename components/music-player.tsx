@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 
 type Playback={isPaused:boolean;isBuffering:boolean;duration:number;position:number;playingURI:string};
-type Controller={addListener:(event:string,callback:(e:{data:Playback})=>void)=>void;play:()=>void;pause:()=>void;resume:()=>void;togglePlay:()=>void;destroy:()=>void;seek:(seconds:number)=>void};
+type Controller={addListener:(event:string,callback:(e:{data:Playback})=>void)=>void;play:()=>void;pause:()=>void;resume:()=>void;togglePlay:()=>void;restart:()=>void;destroy:()=>void;seek:(seconds:number)=>void};
 type SpotifyApi={createController:(element:HTMLElement,options:{uri:string;width:string;height:number;theme:string},callback:(controller:Controller)=>void)=>void};
 declare global {interface Window{onSpotifyIframeApiReady?:(api:SpotifyApi)=>void;spotifyIframeApi?:SpotifyApi}}
 function clock(ms:number){const seconds=Math.floor(Math.max(0,ms)/1000);return `${Math.floor(seconds/60).toString().padStart(2,"0")}:${(seconds%60).toString().padStart(2,"0")}`}
@@ -16,6 +16,8 @@ export default function MusicPlayer({playlistId:PLAYLIST_ID}:{playlistId:string}
   const [open,setOpen]=useState(false);
   const [playback,setPlayback]=useState<Playback|null>(null);
   const [message,setMessage]=useState("");
+  const [trackTitle,setTrackTitle]=useState("Press play");
+  const [trackUri,setTrackUri]=useState("");
   const isPlaying=!!playback&&!playback.isPaused;
   useEffect(()=>{
     let active=true;
@@ -28,7 +30,8 @@ export default function MusicPlayer({playlistId:PLAYLIST_ID}:{playlistId:string}
         if(!active){c.destroy();return}
         controller.current=c;
         c.addListener("ready",()=>{if(active){setReady(true);setFallback(false)}});
-        c.addListener("playback_update",e=>{if(active)setPlayback(e.data)});
+        c.addListener("playback_update",e=>{if(active){setPlayback(e.data);if(/^spotify:track:/.test(e.data.playingURI))setTrackUri(e.data.playingURI);}});
+        c.addListener("playback_started",e=>{if(active&&/^spotify:track:/.test(e.data.playingURI))setTrackUri(e.data.playingURI);});
       });
     };
     window.onSpotifyIframeApiReady=install;
@@ -42,14 +45,24 @@ export default function MusicPlayer({playlistId:PLAYLIST_ID}:{playlistId:string}
     const timeout=setTimeout(()=>{if(active&&!controller.current)setFallback(true)},10000);
     return ()=>{active=false;clearTimeout(timeout);controller.current?.destroy();controller.current=null;};
   },[SPOTIFY_URI]);
+  useEffect(()=>{
+    if(!trackUri)return;
+    const abort=new AbortController();
+    setTrackTitle("Loading track…");
+    fetch(`/api/spotify-track?uri=${encodeURIComponent(trackUri)}`,{signal:abort.signal})
+      .then(response=>{if(!response.ok)throw new Error("Track unavailable");return response.json()})
+      .then(data=>{if(!abort.signal.aborted)setTrackTitle(data.title||"Spotify track")})
+      .catch(()=>{if(!abort.signal.aborted)setTrackTitle("Spotify track")});
+    return ()=>abort.abort();
+  },[trackUri]);
   function showSpotify(reason=""){setMessage(reason);setOpen(true)}
   function togglePlay(){
     if(!ready){showSpotify("Use the Spotify player below to start listening.");return}
     controller.current?.togglePlay();
-    if(!playback)showSpotify("Start playback in Spotify if your browser asks.");
+
   }
   function nativeControl(reason:string){showSpotify(reason)}
-  const percent=playback?.duration?Math.min(100,playback.position/playback.duration*100):0;
+  const percent=playback?.duration?Math.max(0,Math.min(100,playback.position/playback.duration*100)):0;
   return <aside className="player-wrap" aria-label="Music player">
     <div className={`spotify-popover ${open?"is-open":""}`} aria-hidden={!open} inert={!open}>
       <div className="spotify-top"><strong>Spotify playlist</strong><button aria-label="Close playlist" onClick={()=>setOpen(false)}>×</button></div>
@@ -62,15 +75,17 @@ export default function MusicPlayer({playlistId:PLAYLIST_ID}:{playlistId:string}
     </div>
     <div className="music-shell">
       <div className="music-screen">
-        <button className="track-title" type="button" onClick={()=>showSpotify()} aria-label="Open Spotify playlist">{playback?.playingURI?"Spotify playlist":"Not Cute Anymore"}</button>
-        <div className="music-progress" aria-label={`Playback progress ${Math.round(percent)} percent`}>
-          <img src="/assets/progress.png" alt="" draggable={false} className={percent?"opacity-40":""}/>
-          {percent>0&&<div className="progress-fill" style={{width:`${percent}%`}}/>}
+        <button className="track-title" type="button" onClick={()=>showSpotify()} aria-label="Open Spotify playlist">{trackTitle}</button>
+        <div className="music-progress" role="progressbar" aria-label="Playback progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)}>
+          <div className="progress-track" aria-hidden="true">
+            <div className="progress-fill" style={{width:`${percent}%`}}/>
+            <span className="progress-dot" style={{left:`${percent}%`}}/>
+          </div>
         </div>
         <div className="music-meta">
           <button onClick={()=>nativeControl("Shuffle is available in Spotify.")} aria-label="Open Spotify for shuffle"><img src="/assets/shuffle.png" alt=""/></button>
           <span className="track-time">{clock(playback?.position??0)}</span>
-          <button onClick={()=>nativeControl("Repeat is available in Spotify.")} aria-label="Open Spotify for repeat"><img src="/assets/repeat.png" alt=""/></button>
+          <button onClick={()=>{if(ready)controller.current?.restart();else nativeControl("Start playback in Spotify first.")}} aria-label="Replay current track"><img src="/assets/repeat.png" alt=""/></button>
         </div>
       </div>
       <div className="control-wheel">
