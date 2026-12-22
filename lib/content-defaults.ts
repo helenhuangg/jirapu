@@ -1,4 +1,3 @@
-import {musicQueue} from "./music-queue";
 const accessories = {
   title: "Custom Accessories: ~$40-$45",
   lines: ["NOTE: this does not include the accessories ui animation, only the 3D model."],
@@ -34,12 +33,14 @@ export const defaultPhotos:CameraPhoto[] = [
   {key:"commission",src:"/assets/commission-character.png",alt:"Jirapu Kei chibi illustration",crop:"commission"},
   {key:"character",src:"/assets/character.png",alt:"Jirapu Kei character illustration",crop:"character"},
 ];
-export type MusicTrack={id:string;title:string;artist:string};
-export const defaultMusic = {playlistUrl:"https://open.spotify.com/playlist/6Utm2c1hM4dF2HStLTLRZQ",tracks:musicQueue.map(track=>({url:"https://open.spotify.com/track/"+track.id,title:track.title,artist:track.artist}))};
+export const defaultMusic={soundcloudUrl:"https://soundcloud.com/qanten/sets/yzrtxfu8wqhf",defaultVolume:15};
 export const defaultFooter={timezone:"local"};
-export function spotifyId(url:unknown,type:"track"|"playlist"):string|undefined {
+export function soundcloudPlaylist(url:unknown):string|undefined {
   if(typeof url!=="string")return;
-  try {const parsed=new URL(url);const parts=parsed.pathname.split("/").filter(Boolean);const i=parts.indexOf(type);if(parsed.protocol==="https:"&&parsed.hostname==="open.spotify.com"&&i>=0&&/^[a-zA-Z0-9]{22}$/.test(parts[i+1]??""))return parts[i+1];}catch{}
+  try {
+    const parsed=new URL(url);
+    if(parsed.protocol==="https:"&&["soundcloud.com","www.soundcloud.com"].includes(parsed.hostname)&&/^\/[^/]+\/sets\/[^/]+\/?$/.test(parsed.pathname))return parsed.origin+parsed.pathname;
+  }catch{}
 }
 export function safeLink(url:unknown):string {
   if(typeof url!=="string")return "";

@@ -175,7 +175,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .play-wheel img {width:100%;height:100%;display:block}
 .play-mark {position:absolute;left:41%;top:31%;width:0;height:0;border-left:3.05cqw solid #cecece;border-top:2.15cqw solid transparent;border-bottom:2.15cqw solid transparent}
 .pause-mark {position:absolute;background:#cecece;left:33%;top:30%;height:42%;width:10%;box-shadow:2.55cqw 0 #cecece}
-.spotify-engine {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.soundcloud-engine {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
 .track-title {text-decoration:none}
 .music-meta button.music-mode-active {filter:brightness(.52) saturate(1.8);background:#8f31461d;border-radius:3px;outline:1px solid #8f31464f;outline-offset:2px}
 .wheel-control:disabled {cursor:default;filter:none}

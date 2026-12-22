@@ -1,5 +1,5 @@
 import {defineType,defineField,defineArrayMember} from "sanity";
-import {defaultHome,defaultCommissions,defaultAbout,defaultMusic,defaultFooter,spotifyId,homeStickerSlots} from "../lib/content-defaults";
+import {defaultHome,defaultCommissions,defaultAbout,defaultMusic,defaultFooter,soundcloudPlaylist,homeStickerSlots} from "../lib/content-defaults";
 
 const keyed=<T extends object>(items:T[],type:string)=>items.map((item,i)=>({...item,_key:type+"-"+i,_type:type}));
 const link=(name:string,title:string,description?:string)=>defineField({name,title,description,type:"url",validation:Rule=>Rule.uri({scheme:["http","https"]})});
@@ -45,12 +45,14 @@ export const schemaTypes=[
       ]})
     ]})
   ],preview:{prepare:()=>({title:"Gallery"})}}),
-  defineType({name:"musicContent",title:"Music player",type:"document",initialValue:{...defaultMusic,tracks:keyed(defaultMusic.tracks,"track")},fields:[
-    defineField({name:"playlistUrl",title:"Spotify playlist URL",description:"Paste a public playlist link. Update the ordered tracks below when you change playlists.",type:"url",validation:Rule=>Rule.required().custom(value=>spotifyId(value,"playlist")?true:"Enter an open.spotify.com playlist URL.")}),
-    defineField({name:"tracks",title:"Track queue",description:"Tracks play in this order. Paste each Spotify song link and its displayed title, then drag to reorder.",type:"array",of:[defineArrayMember({name:"track",type:"object",fields:[
-      defineField({name:"url",title:"Spotify track URL",type:"url",validation:Rule=>Rule.required().custom(value=>spotifyId(value,"track")?true:"Enter an open.spotify.com track URL.")}),
-      short("title","Song title",150),short("artist","Artist",150)
-    ],preview:{select:{title:"title",subtitle:"artist"}}})],validation:Rule=>Rule.required().min(1)})
+  defineType({name:"musicContent",title:"Music player",type:"document",initialValue:defaultMusic,fields:[
+    defineField({name:"soundcloudUrl",title:"SoundCloud playlist URL",description:"Paste a public SoundCloud playlist link. Tracks and their order are loaded automatically.",type:"url",validation:Rule=>Rule.custom(value=>!value||soundcloudPlaylist(value)?true:"Enter a public soundcloud.com artist/sets/playlist URL.")}),
+    defineField({name:"defaultVolume",title:"Default music volume (%)",description:"Initial volume for new listeners, from 0 (muted) to 100.",type:"number",validation:Rule=>Rule.min(0).max(100).integer()}),
+    // Preserve previous Spotify settings in existing documents without showing obsolete controls.
+    defineField({name:"playlistUrl",title:"Legacy Spotify playlist",type:"url",hidden:true}),
+    defineField({name:"tracks",title:"Legacy Spotify tracks",type:"array",hidden:true,of:[defineArrayMember({name:"track",type:"object",fields:[
+      defineField({name:"url",type:"url"}),defineField({name:"title",type:"string"}),defineField({name:"artist",type:"string"})
+    ]})]})
   ],preview:{prepare:()=>({title:"Music player"})}}),
   defineType({name:"footerContent",title:"Footer",type:"document",initialValue:defaultFooter,fields:[
     defineField({name:"timezone",title:"Clock timezone",type:"string",options:{list:[{title:"Visitor’s local timezone",value:"local"},...timezones.map(value=>({title:value.replaceAll("_"," "),value}))]},validation:Rule=>Rule.required()})

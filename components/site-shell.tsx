@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import type {MusicTrack} from "@/lib/content-defaults";
 import MusicPlayer from "./music-player";
 import CursorTrail from "./cursor-trail";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
@@ -21,7 +20,7 @@ function FooterClock({timezone}:{timezone:string}) {
   return <time>{now||"00:00:00"}</time>;
 }
 const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
-export default function SiteShell({children,playlistId,tracks,timezone,trailAssets}:{children:React.ReactNode;playlistId:string;tracks:MusicTrack[];timezone:string;trailAssets:string[]}) {
+export default function SiteShell({children,playlistUrl,defaultVolume,timezone,trailAssets}:{children:React.ReactNode;playlistUrl:string;defaultVolume:number;timezone:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
   const [headerHidden,setHeaderHidden]=useState(false);
@@ -111,7 +110,7 @@ export default function SiteShell({children,playlistId,tracks,timezone,trailAsse
     </header>
     {children}
     <div className="page-fade" aria-hidden="true" />
-    <MusicPlayer key={playlistId+tracks.map(t=>t.id).join(",")} playlistId={playlistId} tracks={tracks} />
+    <MusicPlayer key={playlistUrl+defaultVolume} playlistUrl={playlistUrl} defaultVolume={defaultVolume} />
     </div>
     <footer className="site-footer">
       <div><FooterClock timezone={timezone} /></div>

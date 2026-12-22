@@ -1,8 +1,6 @@
 import {cache} from "react";
 import {projectId,dataset} from "@/sanity/env";
-import {defaultHome,defaultCommissions,defaultAbout,defaultPhotos,defaultMusic,defaultFooter,spotifyId,safeLink,type CameraPhoto,type MusicTrack,homeStickerSlots,type HomeSticker,defaultCommissionArt,defaultGallery,type GalleryImage} from "./content-defaults";
-import {musicQueue} from "./music-queue";
-import {getPlaylistId} from "./supabase";
+import {defaultHome,defaultCommissions,defaultAbout,defaultPhotos,defaultMusic,defaultFooter,soundcloudPlaylist,safeLink,type CameraPhoto,homeStickerSlots,type HomeSticker,defaultCommissionArt,defaultGallery,type GalleryImage} from "./content-defaults";
 
 const query = `{
   "home": *[_type=="homeContent" && _id=="homeContent"][0]{...,"stickerArt": {
@@ -66,9 +64,11 @@ export const getSiteContent=cache(async()=>{
       return [{key:image._key,src,smallSrc:resizedImage(image.src,700),alt:image.alt||"Gallery artwork",width:image.width,height:image.height}];
     })
     :defaultGallery;
-  const playlistId=spotifyId(data.music?.playlistUrl,"playlist")??await getPlaylistId();
-  const tracks:MusicTrack[]=data.music?.tracks?.flatMap(t=>{const id=spotifyId(t.url,"track");return id?[{id,title:t.title||"Spotify track",artist:t.artist||""}]:[];})??[];
+  const music={
+    playlistUrl:soundcloudPlaylist(data.music?.soundcloudUrl)??defaultMusic.soundcloudUrl,
+    defaultVolume:typeof data.music?.defaultVolume==="number"&&Number.isFinite(data.music.defaultVolume)?Math.max(0,Math.min(100,data.music.defaultVolume)):defaultMusic.defaultVolume
+  };
   const footer={...defaultFooter,...data.footer};
   if(footer.timezone!=="local"){try{new Intl.DateTimeFormat("en",{timeZone:footer.timezone});}catch{footer.timezone="local";}}
-  return {home,homeStickers,commissions,commissionArt,about,gallery,photos:photos.length?photos:defaultPhotos,playlistId,tracks:tracks.length?tracks:[...musicQueue],footer};
+  return {home,homeStickers,commissions,commissionArt,about,gallery,photos:photos.length?photos:defaultPhotos,music,footer};
 });

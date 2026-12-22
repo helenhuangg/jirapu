@@ -1,225 +1,224 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import type {MusicTrack} from "@/lib/content-defaults";
-import { playSfx } from "@/lib/sfx";
+import {useEffect,useRef,useState} from "react";
+import {playSfx} from "@/lib/sfx";
 
-type Playback = {
-  isPaused: boolean;
-  isBuffering: boolean;
-  duration: number;
-  position: number;
-  playingURI: string;
+type Sound={title?:string;permalink_url?:string;duration?:number;user?:{username?:string}};
+type WidgetEvent={currentPosition?:number;relativePosition?:number};
+type Widget={
+  bind:(event:string,callback:(data:WidgetEvent)=>void)=>void;
+  unbind:(event:string)=>void;
+  play:()=>void;pause:()=>void;seekTo:(ms:number)=>void;
+  setVolume:(volume:number)=>void;skip:(index:number)=>void;next:()=>void;prev:()=>void;
+  getSounds:(callback:(sounds:Sound[])=>void)=>void;
+  getCurrentSound:(callback:(sound:Sound)=>void)=>void;
+  getCurrentSoundIndex:(callback:(index:number)=>void)=>void;
+  getDuration:(callback:(duration:number)=>void)=>void;
 };
-type Controller = {
-  addListener: (event: string, callback: (e: { data: Playback }) => void) => void;
-  play: () => void;
-  pause: () => void;
-  resume: () => void;
-  restart: () => void;
-  loadUri: (uri: string) => void;
-  loadEntity?: (uri: string) => void;
-  destroy: () => void;
-};
-type SpotifyApi = {
-  createController: (
-    element: HTMLElement,
-    options: { uri: string; width: string; height: number; theme: string },
-    callback: (controller: Controller) => void
-  ) => void;
-};
-declare global {
-  interface Window {
-    onSpotifyIframeApiReady?: (api: SpotifyApi) => void;
-    spotifyIframeApi?: SpotifyApi;
-  }
+type WidgetFactory=((iframe:HTMLIFrameElement)=>Widget)&{Events:Record<"READY"|"PLAY"|"PAUSE"|"FINISH"|"ERROR"|"PLAY_PROGRESS",string>};
+declare global {interface Window {SC?:{Widget:WidgetFactory}}}
+
+function clock(ms:number){
+  const s=Math.floor(Math.max(0,ms)/1000);
+  return `${Math.floor(s/60).toString().padStart(2,"0")}:${(s%60).toString().padStart(2,"0")}`;
 }
-function clock(ms: number) {
-  const seconds = Math.floor(Math.max(0, ms) / 1000);
-  return `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
-}
-function shuffleRest(current: number, normalOrder:number[]) {
-  const rest = normalOrder.filter(i => i !== current);
-  for (let i = rest.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [rest[i], rest[j]] = [rest[j], rest[i]];
-  }
-  return [current, ...rest];
+function randomOrder(current:number,count:number){
+  const rest=Array.from({length:count},(_,i)=>i).filter(i=>i!==current);
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+  return [current,...rest];
 }
 
-export default function MusicPlayer({ playlistId,tracks }: { playlistId: string;tracks:MusicTrack[] }) {
-  const normalOrder=tracks.map((_,i)=>i);
-  const uriFor=(i:number)=>`spotify:track:${tracks[i].id}`;
-  const embedHost = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<HTMLElement>(null);
-  const [touchExpanded, setTouchExpanded] = useState(false);
-  const [requested, setRequested] = useState(false);
-  useEffect(() => {
-    // Defer third-party scripts/iframe on small or touch screens until someone uses the player.
-    if (!window.matchMedia("(max-width: 700px), (hover: none) and (pointer: coarse)").matches) setRequested(true);
-  }, []);
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (event.target instanceof Node && !playerRef.current?.contains(event.target)) setTouchExpanded(false);
+export default function MusicPlayer({playlistUrl,defaultVolume}:{playlistUrl:string;defaultVolume:number}){
+  const embedHost=useRef<HTMLDivElement>(null);
+  const playerRef=useRef<HTMLElement>(null);
+  const widget=useRef<Widget|null>(null);
+  const [requested,setRequested]=useState(false);
+  const [touchExpanded,setTouchExpanded]=useState(false);
+  const [ready,setReady]=useState(false);
+  const [isPlaying,setPlaying]=useState(false);
+  const [track,setTrack]=useState<Sound|null>(null);
+  const [position,setPosition]=useState(0);
+  const [duration,setDuration]=useState(0);
+  const [shuffle,setShuffle]=useState(false);
+  const [repeat,setRepeat]=useState(false);
+  const [status,setStatus]=useState("");
+  const [volume,setVolume]=useState(defaultVolume);
+  const [volumeFeedback,setVolumeFeedback]=useState("");
+  const volumeRef=useRef(defaultVolume);
+  const feedbackTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const playTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const finishTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const readyRef=useRef(false);
+  const playingRef=useRef(false);
+  const pendingPlay=useRef(false);
+  const pauseAfterSkip=useRef(false);
+  const current=useRef(0);
+  const songs=useRef<Sound[]>([]);
+  const shuffled=useRef<number[]>([]);
+  const shuffleRef=useRef(false);
+  const repeatRef=useRef(false);
+  const onFinish=useRef<()=>void>(()=>{});
+
+  useEffect(()=>{
+    if(!window.matchMedia("(max-width: 700px), (hover: none) and (pointer: coarse)").matches)setRequested(true);
+    const dismiss=(event:PointerEvent)=>{
+      if(event.target instanceof Node&&!playerRef.current?.contains(event.target))setTouchExpanded(false);
     };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
-  const controller = useRef<Controller | null>(null);
-  const currentIndex = useRef(0);
-  const order = useRef<number[]>([...normalOrder]);
-  const repeatEnabled = useRef(false);
-  const shuffleEnabled = useRef(false);
-  const pendingPlay = useRef(false);
-  const isReady = useRef(false);
-  const previousPlayback = useRef<Playback | null>(null);
-  const ended = useRef(false);
-  const advanceOnEnd = useRef<() => void>(() => {});
-  const [index, setIndex] = useState(0);
-  const [ready, setReady] = useState(false);
-  const [playback, setPlayback] = useState<Playback | null>(null);
-  const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState(false);
-  const [status, setStatus] = useState("");
-  const isPlaying = !!playback && !playback.isPaused;
-  const track = tracks[index];
+    document.addEventListener("pointerdown",dismiss);
+    return ()=>{
+      document.removeEventListener("pointerdown",dismiss);
+      if(feedbackTimer.current)clearTimeout(feedbackTimer.current);
+      if(playTimer.current)clearTimeout(playTimer.current);
+      if(finishTimer.current)clearTimeout(finishTimer.current);
+    };
+  },[]);
 
-  function selectTrack(next: number, play: boolean) {
-    const c = controller.current;
-    if (!c) {
-      setStatus("Spotify is still connecting.");
-      return;
-    }
-    currentIndex.current = next;
-    previousPlayback.current = null;
-    ended.current = false;
-    pendingPlay.current = play;
-    setIndex(next);
-    setPlayback(null);
-    setStatus("");
-    const uri = uriFor(next);
-    if (c.loadEntity) c.loadEntity(uri);
-    else c.loadUri(uri);
-    // Call from the originating user gesture; the ready event retries on a newly loaded embed.
-    if (play) c.play();
+  function startPlayback(){
+    const w=widget.current;
+    if(!w)return;
+    pendingPlay.current=true;
+    pauseAfterSkip.current=false;
+    w.setVolume(volumeRef.current);
+    w.play();
+    if(playTimer.current)clearTimeout(playTimer.current);
+    playTimer.current=setTimeout(()=>{
+      if(pendingPlay.current&&!playingRef.current){
+        pendingPlay.current=false;
+        setStatus("Tap play again if audio was blocked.");
+      }
+    },3500);
   }
-  function step(direction: 1 | -1, forcePlay?: boolean) {
-    const playlist = order.current;
-    const position = playlist.indexOf(currentIndex.current);
-    const next = playlist[(position + direction + playlist.length) % playlist.length];
-    selectTrack(next, forcePlay ?? (!!previousPlayback.current && !previousPlayback.current.isPaused));
+  function selectTrack(next:number,play:boolean){
+    const w=widget.current;
+    if(!w)return;
+    if(finishTimer.current){clearTimeout(finishTimer.current);finishTimer.current=null;}
+    current.current=next;
+    setPosition(0);setTrack(songs.current[next]??null);setDuration(songs.current[next]?.duration??0);
+    pauseAfterSkip.current=!play;
+    pendingPlay.current=play;
+    w.setVolume(volumeRef.current);
+    w.skip(next);
+    if(play)startPlayback();
+    else {w.pause();playingRef.current=false;setPlaying(false);}
   }
-  advanceOnEnd.current = () => {
-    if (repeatEnabled.current) {
-      ended.current = false;
-      previousPlayback.current = null;
-      controller.current?.restart();
-      controller.current?.play();
-    } else step(1, true);
+  function step(direction:1|-1,forcePlay?:boolean){
+    const count=songs.current.length;
+    if(!count||!widget.current)return;
+    const order=shuffleRef.current?shuffled.current:Array.from({length:count},(_,i)=>i);
+    const at=order.indexOf(current.current);
+    const next=order[(Math.max(0,at)+direction+count)%count];
+    selectTrack(next,forcePlay??playingRef.current);
+  }
+  onFinish.current=()=>{
+    const finished=current.current;
+    if(!repeatRef.current&&!shuffleRef.current&&finished<songs.current.length-1)return; // Native playlist advancement.
+    if(finishTimer.current)clearTimeout(finishTimer.current);
+    // Allow the widget's own auto-advance to settle before overriding its selection.
+    finishTimer.current=setTimeout(()=>{
+      if(repeatRef.current)selectTrack(finished,true);
+      else{
+        const order=shuffleRef.current?shuffled.current:Array.from({length:songs.current.length},(_,i)=>i);
+        if(order.length)selectTrack(order[(Math.max(0,order.indexOf(finished))+1)%order.length],true);
+      }
+    },180);
   };
 
-  useEffect(() => {
-    if (!requested) return;
-    let active = true;
-    const install = (api: SpotifyApi) => {
-      if (!active || !embedHost.current || controller.current) return;
-      window.spotifyIframeApi = api;
-      const mount = document.createElement("div");
-      embedHost.current.replaceChildren(mount);
-      api.createController(mount, { uri: uriFor(currentIndex.current), width: "300", height: 152, theme: "0" }, c => {
-        if (!active) { c.destroy(); return; }
-        controller.current = c;
-        c.addListener("ready", () => {
-          if (!active) return;
-          isReady.current = true;
-          setReady(true);
-          setStatus("");
-          if (pendingPlay.current) c.play();
+  useEffect(()=>{
+    if(!requested||!embedHost.current)return;
+    let active=true;
+    let w:Widget|null=null;
+    let events:WidgetFactory["Events"]|undefined;
+    const iframe=document.createElement("iframe");
+    iframe.title="SoundCloud audio player";iframe.width="300";iframe.height="166";iframe.tabIndex=-1;
+    iframe.allow="autoplay";iframe.style.border="0";
+    // Install the API before inserting the iframe, so READY cannot be missed.
+    const install=()=>{
+      if(!active||!window.SC?.Widget||!embedHost.current||w)return;
+      const api=window.SC.Widget;
+      events=api.Events;
+      iframe.src="https://w.soundcloud.com/player/?"+new URLSearchParams({url:playlistUrl,auto_play:"false",show_artwork:"false",show_user:"true"});
+      embedHost.current.replaceChildren(iframe);
+      w=api(iframe);widget.current=w;
+      const instance=w;
+      const syncSound=()=>{
+        instance.getCurrentSoundIndex(i=>{if(active&&Number.isInteger(i))current.current=i;});
+        instance.getCurrentSound(sound=>{if(active&&sound){setTrack(sound);setDuration(sound.duration??0);}});
+        instance.getDuration(ms=>{if(active&&Number.isFinite(ms))setDuration(ms);});
+      };
+      instance.bind(events.READY,()=>{
+        if(!active)return;
+        readyRef.current=true;setReady(true);setStatus("");
+        instance.setVolume(volumeRef.current);
+        instance.getSounds(list=>{
+          if(!active||!Array.isArray(list))return;
+          songs.current=list;
+          if(shuffleRef.current)shuffled.current=randomOrder(current.current,list.length);
+          if(list.length)setTrack(list[current.current]??list[0]);
         });
-        c.addListener("playback_update", event => {
-          if (!active) return;
-          const data = event.data;
-          if (data.playingURI && data.playingURI.startsWith("spotify:track:") && data.playingURI !== uriFor(currentIndex.current)) return;
-          const previous = previousPlayback.current;
-          previousPlayback.current = data;
-          setPlayback(data);
-          if (!data.isPaused) {
-            pendingPlay.current = false;
-            setStatus("");
-            ended.current = false;
-          }
-          const atEnd = data.duration > 0 && data.position >= data.duration - 350;
-          const wrappedAtEnd = data.isPaused && previous && !previous.isPaused && previous.duration > 0 &&
-            previous.position >= previous.duration - 900 && data.position < 500;
-          if (data.isPaused && (atEnd || wrappedAtEnd) && previous && !previous.isPaused && !ended.current) {
-            ended.current = true;
-            advanceOnEnd.current();
-          }
-        });
+        syncSound();
+        if(pendingPlay.current)startPlayback();
       });
+      instance.bind(events.PLAY,()=>{
+        if(!active)return;
+        instance.setVolume(volumeRef.current);
+        if(pauseAfterSkip.current){instance.pause();pauseAfterSkip.current=false;return;}
+        pendingPlay.current=false;playingRef.current=true;setPlaying(true);setStatus("");syncSound();
+      });
+      instance.bind(events.PAUSE,()=>{if(active){playingRef.current=false;setPlaying(false);}});
+      instance.bind(events.PLAY_PROGRESS,data=>{
+        if(active&&typeof data.currentPosition==="number")setPosition(data.currentPosition);
+      });
+      instance.bind(events.FINISH,()=>{if(active){playingRef.current=false;setPlaying(false);onFinish.current();}});
+      instance.bind(events.ERROR,()=>{if(active){pendingPlay.current=false;playingRef.current=false;setPlaying(false);setStatus("SoundCloud could not play this track.");}});
     };
-    window.onSpotifyIframeApiReady = install;
-    if (window.spotifyIframeApi) install(window.spotifyIframeApi);
-    else if (!document.getElementById("spotify-iframe-api")) {
-      const script = document.createElement("script");
-      script.id = "spotify-iframe-api";
-      script.src = "https://open.spotify.com/embed/iframe-api/v1";
-      script.async = true;
-      script.onerror = () => { if (active) setStatus("Spotify unavailable. Open the song on Spotify."); };
-      document.head.appendChild(script);
+    let script=document.getElementById("soundcloud-widget-api") as HTMLScriptElement|null;
+    const fail=()=>{if(active)setStatus("SoundCloud unavailable.");};
+    if(window.SC?.Widget)install();
+    else{
+      if(!script){
+        script=document.createElement("script");script.id="soundcloud-widget-api";script.src="https://w.soundcloud.com/player/api.js";script.async=true;
+        script.addEventListener("load",install);script.addEventListener("error",fail);document.head.appendChild(script);
+      }else{script.addEventListener("load",install);script.addEventListener("error",fail);}
     }
-    const timeout = setTimeout(() => {
-      if (active && !isReady.current) setStatus("Spotify unavailable. Open the song on Spotify.");
-    }, 15000);
-    return () => {
-      active = false;
-      clearTimeout(timeout);
-      controller.current?.destroy();
-      controller.current = null;
-      isReady.current = false;
+    const timeout=setTimeout(()=>{if(active&&!readyRef.current)fail();},15000);
+    return ()=>{
+      active=false;clearTimeout(timeout);
+      script?.removeEventListener("load",install);script?.removeEventListener("error",fail);
+      if(w&&events)Object.values(events).forEach(event=>w?.unbind(event));
+      iframe.remove();widget.current=null;readyRef.current=false;
     };
-  }, [requested]);
+  },[requested,playlistUrl]);
 
-  function togglePlay() {
+  function togglePlay(){
     playSfx("play");
-    if (!controller.current || !isReady.current) {
-      pendingPlay.current = true;
-      setRequested(true);
-      setStatus("Connecting to Spotify…");
-      return;
-    }
-    setStatus("");
-    if (isPlaying) {
-      pendingPlay.current = false;
-      controller.current.pause();
-    } else {
-      pendingPlay.current = true;
-      controller.current.play();
-    }
+    if(!readyRef.current){pendingPlay.current=true;setRequested(true);setStatus("Connecting to SoundCloud…");return;}
+    if(playingRef.current){pendingPlay.current=false;widget.current?.pause();}
+    else startPlayback();
   }
-  function toggleShuffle() {
-    const enabled = !shuffleEnabled.current;
-    shuffleEnabled.current = enabled;
-    order.current = enabled ? shuffleRest(currentIndex.current,normalOrder) : [...normalOrder];
-    setShuffle(enabled);
+  function toggleShuffle(){
+    shuffleRef.current=!shuffleRef.current;
+    if(shuffleRef.current)shuffled.current=randomOrder(current.current,songs.current.length);
+    setShuffle(shuffleRef.current);
   }
-  function toggleRepeat() {
-    repeatEnabled.current = !repeatEnabled.current;
-    setRepeat(repeatEnabled.current);
+  function toggleRepeat(){repeatRef.current=!repeatRef.current;setRepeat(repeatRef.current);}
+  function adjustVolume(delta:number){
+    const next=Math.max(0,Math.min(100,volumeRef.current+delta));
+    volumeRef.current=next;setVolume(next);widget.current?.setVolume(next);
+    setVolumeFeedback(`Volume ${next}%`);
+    if(feedbackTimer.current)clearTimeout(feedbackTimer.current);
+    feedbackTimer.current=setTimeout(()=>setVolumeFeedback(""),1200);
   }
-  const percent = playback?.duration
-    ? Math.max(0, Math.min(100, playback.position / playback.duration * 100))
-    : 0;
+  const percent=duration?Math.max(0,Math.min(100,position/duration*100)):0;
+  const trackTitle=track?.title||"SoundCloud playlist";
 
   return <aside ref={playerRef} className="player-wrap" aria-label="Music player">
-    {/* The supported Spotify Embed interface provides the actual stream; our controls select tracks. */}
-    <div className="spotify-engine" ref={embedHost} aria-hidden="true" inert />
+    <div className="soundcloud-engine" ref={embedHost} aria-hidden="true" inert />
     <div className="music-shell" data-expanded={touchExpanded} onPointerDown={event => {
       if (event.pointerType !== "mouse") { setTouchExpanded(true); setRequested(true); }
     }}>
       <div className="control-wheel">
         <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
-        <button disabled className="volume-up wheel-control" aria-label="Volume up (use device volume)" title="Use your device volume">+</button>
-        <button disabled className="volume-down wheel-control" aria-label="Volume down (use device volume)" title="Use your device volume">−</button>
+        <button className="volume-up wheel-control" disabled={volume>=100} aria-label={`Volume up, currently ${volume}%`} title={`Volume: ${volume}%`} onClick={()=>adjustVolume(5)}>+</button>
+        <button className="volume-down wheel-control" disabled={volume<=0} aria-label={`Volume down, currently ${volume}%`} title={`Volume: ${volume}%`} onClick={()=>adjustVolume(-5)}>−</button>
         <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => { playSfx("select"); step(-1); }}><img src="/assets/previous.png" alt="" /></button>
         <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => { playSfx("select"); step(1); }}><img src="/assets/next.png" alt="" /></button>
         <button className="play-wheel wheel-control" aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
@@ -227,9 +226,9 @@ export default function MusicPlayer({ playlistId,tracks }: { playlistId: string;
         </button>
       </div>
       <div className="music-screen">
-        <a className="track-title" href={`https://open.spotify.com/track/${track.id}`}
-          target="_blank" rel="noreferrer" title={`${track.title} — ${track.artist} · Open on Spotify`}
-          aria-label={`${track.title} by ${track.artist}, open on Spotify`}>{track.title}</a>
+        <a className="track-title" href={track?.permalink_url || playlistUrl}
+          target="_blank" rel="noreferrer" title={`${trackTitle} · Open on SoundCloud`}
+          aria-label={`${trackTitle}, open on SoundCloud`}>{trackTitle}</a>
         <div className="music-progress" role="progressbar" aria-label="Playback progress" aria-valuemin={0}
           aria-valuemax={100} aria-valuenow={Math.round(percent)}>
           <div className="progress-track" aria-hidden="true">
@@ -240,12 +239,12 @@ export default function MusicPlayer({ playlistId,tracks }: { playlistId: string;
         <div className="music-meta">
           <button onClick={toggleShuffle} aria-label={shuffle ? "Disable shuffle" : "Enable shuffle"}
             aria-pressed={shuffle} className={shuffle ? "music-mode-active" : ""}><img src="/assets/shuffle.png" alt="" /></button>
-          <span className="track-time">{clock(playback?.position ?? 0)}</span>
+          <span className="track-time">{clock(position)}</span>
           <button onClick={toggleRepeat} aria-label={repeat ? "Disable repeat" : "Repeat current track"}
             aria-pressed={repeat} className={repeat ? "music-mode-active" : ""}><img src="/assets/repeat.png" alt="" /></button>
         </div>
       </div>
     </div>
-    <div className="player-status" aria-live="polite">{status}{status && <a href={`https://open.spotify.com/playlist/${playlistId}`} target="_blank" rel="noreferrer"> Open Spotify ↗</a>}</div>
+    <div className="player-status" aria-live="polite">{volumeFeedback || status}{!volumeFeedback && status && <a href={playlistUrl} target="_blank" rel="noreferrer"> Open SoundCloud ↗</a>}</div>
   </aside>;
 }

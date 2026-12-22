@@ -15,7 +15,7 @@
   --commission-cream:#fffae1;
 }
 .commission-intro {display:flex;flex-direction:column;align-items:center;gap:1.78cqw}
-.commission-intro h1 {margin:0;width:41.2cqw;line-height:0}
+.commission-intro h1 {margin:0;width:35cqw;line-height:0}
 .commission-intro h1 img {width:100%;height:auto;display:block;user-select:none;transform-origin:50% 65%}
 @keyframes commission-title-in {
   0% {opacity:0;transform:translateY(22px) scale(.86,.82)}
@@ -79,7 +79,7 @@
 @media (max-width:700px) {
   .commissions-stage {padding:var(--content-title-offset) 0 105px}
   .commission-intro {gap:12px}
-  .commission-intro h1 {width:min(86%,480px)}
+  .commission-intro h1 {width:min(76%,420px)}
   .commission-status-row {gap:8px;transform:none}
   .commission-status span {padding:10px 12px}
   .commission-queue {padding:8px}
@@ -167,7 +167,7 @@
    Tablet and phone layouts retain the existing stacked cards. */
 @media (min-width:960px) and (hover:hover) and (pointer:fine), (min-width:1200px) and (pointer:fine) {
   .commission-layout {
-    width:min(91%,1600px);
+    width:min(82%,1440px);
     margin:clamp(45px,5.8cqw,90px) auto 0;
     grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);
     grid-template-areas:"terms character pricing";
@@ -197,16 +197,17 @@
   .is-commissions .site-header {flex:none}
   .commissions-stage {flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(12px,2.6vh,28px) 0 clamp(24px,4.2vh,42px)}
   .commission-intro {flex:none;gap:clamp(7px,1.2vh,13px)}
-  .commission-intro h1 {width:min(38cqw,470px,54vh)}
-  .commission-status span {padding:clamp(6px,1vh,12px) clamp(12px,2cqw,28px)}
+  .commission-intro h1 {width:min(32cqw,400px,46vh)}
+  .commission-status,.commission-queue {font-size:clamp(12px,1.15cqw,19px)}
+  .commission-status span {padding:clamp(5px,.85vh,10px) clamp(10px,1.6cqw,24px)}
   .commission-queue {padding:clamp(6px,1vh,12px)}
-  .commission-layout {flex:1;min-height:0;margin-top:clamp(14px,3vh,32px);grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .commission-layout {flex:1;min-height:0;margin-top:clamp(14px,3vh,32px);grid-template-rows:minmax(0,1fr);align-items:center}
   .commission-character {display:flex;align-items:center;justify-content:center;min-height:0}
-  .commission-character-art {position:relative;top:auto;width:min(100%,42vh,420px)}
-  .commission-card {min-height:0;max-height:100%;padding:clamp(14px,2.1vh,24px) clamp(14px,1.7cqw,26px);justify-content:center}
-  .commission-card h2 {flex:none;font-size:clamp(17px,2.25vh,23px);margin-bottom:clamp(9px,1.6vh,18px)}
+  .commission-character-art {position:relative;top:auto;width:min(100%,35vh,360px)}
+  .commission-card {min-height:0;height: min(100%, 64vh);max-height:100%;padding:clamp(14px,2.1vh,24px) clamp(14px,1.7cqw,26px);justify-content:center}
+  .commission-card h2 {flex:none;font-size:clamp(16px,2.05vh,21px);margin-bottom:clamp(9px,1.6vh,18px)}
   .commission-card-entries {min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#8f31464d transparent;gap:clamp(8px,1.55vh,16px);padding-inline:4px}
   .commission-entry {flex:none;gap:clamp(2px,.55vh,5px);line-height:1.38}
-  .commission-entry h3 {font-size:clamp(13px,1.8vh,17px)}
-  .commission-entry p {font-size:clamp(12px,1.65vh,15px)}
+  .commission-entry h3 {font-size:clamp(13px,1.65vh,16px)}
+  .commission-entry p {font-size:clamp(12px,1.5vh,14px)}
 }

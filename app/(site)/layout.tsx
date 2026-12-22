@@ -17,6 +17,6 @@ export const metadata: Metadata = {
 const trailAssets = ["Object", ...Array.from({length:15},(_,i)=>`Object-${i+1}`)].map(name=>`/cursor-trail/${name}.png`);
 
 export default async function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
-  const {playlistId,tracks,footer}=await getSiteContent();
-  return <html lang="en"><body><SiteShell playlistId={playlistId} tracks={tracks} timezone={footer.timezone} trailAssets={trailAssets}>{children}</SiteShell></body></html>;
+  const {music,footer}=await getSiteContent();
+  return <html lang="en"><body><SiteShell playlistUrl={music.playlistUrl} defaultVolume={music.defaultVolume} timezone={footer.timezone} trailAssets={trailAssets}>{children}</SiteShell></body></html>;
 }
