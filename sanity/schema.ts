@@ -38,6 +38,13 @@ export const schemaTypes=[
     defineField({name:"sections",title:"Description sections",type:"array",of:[defineArrayMember({type:"object",name:"section",fields:[short("label","Section title",80),defineField({name:"text",title:"Description",type:"text",rows:4,validation:Rule=>Rule.required()})]})],validation:Rule=>Rule.required()}),
     defineField({name:"photos",title:"Camera photos",description:"Upload and reorder your photos. If empty, the original three illustrations are shown.",type:"array",of:[defineArrayMember({type:"image",options:{hotspot:true},fields:[defineField({name:"alt",title:"Photo description",type:"string",validation:Rule=>Rule.required()})]})]})
   ],preview:{prepare:()=>({title:"About"})}}),
+  defineType({name:"galleryContent",title:"Gallery",type:"document",fields:[
+    defineField({name:"images",title:"Gallery images",type:"array",description:"Upload artwork and reorder the images. Original image proportions are preserved in the masonry layout.",of:[
+      defineArrayMember({type:"image",options:{accept:"image/png,image/webp,image/jpeg,image/gif"},fields:[
+        defineField({name:"alt",title:"Image description",type:"string",validation:Rule=>Rule.required()})
+      ]})
+    ]})
+  ],preview:{prepare:()=>({title:"Gallery"})}}),
   defineType({name:"musicContent",title:"Music player",type:"document",initialValue:{...defaultMusic,tracks:keyed(defaultMusic.tracks,"track")},fields:[
     defineField({name:"playlistUrl",title:"Spotify playlist URL",description:"Paste a public playlist link. Update the ordered tracks below when you change playlists.",type:"url",validation:Rule=>Rule.required().custom(value=>spotifyId(value,"playlist")?true:"Enter an open.spotify.com playlist URL.")}),
     defineField({name:"tracks",title:"Track queue",description:"Tracks play in this order. Paste each Spotify song link and its displayed title, then drag to reorder.",type:"array",of:[defineArrayMember({name:"track",type:"object",fields:[

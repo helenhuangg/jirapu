@@ -58,3 +58,7 @@ image fields in Studio. Clear an upload to restore the original asset.
 The five homepage sticker slots retain their positions and aspect ratios;
 on mobile they are static, while desktop users can still drag them.
 Use transparent PNG or WebP files for the sticker look.
+
+The Gallery section in Studio manages the responsive masonry page. Add or reorder
+images and publish. The three existing illustrations are shown until a gallery
+document is published; publishing an empty gallery shows an empty-state message.

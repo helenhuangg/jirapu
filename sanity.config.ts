@@ -5,7 +5,7 @@ import {schemaTypes} from "./sanity/schema";
 
 import {projectId,dataset} from "./sanity/env";
 const sections=[
-  ["homeContent","Home"],["commissionContent","Commissions"],["aboutContent","About"],["musicContent","Music player"],["footerContent","Footer"]
+  ["homeContent","Home"],["commissionContent","Commissions"],["galleryContent","Gallery"],["aboutContent","About"],["musicContent","Music player"],["footerContent","Footer"]
 ] as const;
 const singletonTypes=new Set<string>(sections.map(([type])=>type));
 export const config=projectId?defineConfig({

@@ -20,7 +20,7 @@ function FooterClock({timezone}:{timezone:string}) {
   },[timezone]);
   return <time>{now||"00:00:00"}</time>;
 }
-const links = [["home","/"],["commissions","/commissions"],["about","/about"]] as const;
+const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId,tracks,timezone,trailAssets}:{children:React.ReactNode;playlistId:string;tracks:MusicTrack[];timezone:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
@@ -45,7 +45,7 @@ export default function SiteShell({children,playlistId,tracks,timezone,trailAsse
       const stickers=viewport.querySelectorAll(".sticker");
       const player=viewport.querySelector(".player-wrap");
       // Set every starting pose before showing the first frame.
-      const wipeOrigin=viewport.matches(".is-commissions,.is-about")?"50% 50dvh":"50% 50%";
+      const wipeOrigin=viewport.matches(".is-commissions,.is-about,.is-gallery")?"50% 50dvh":"50% 50%";
       gsap.set(viewport,{clipPath:`circle(0vmax at ${wipeOrigin})`});
       if(logo)gsap.set(logo,{"--entrance-y":"55px","--entrance-scale":.96,opacity:0});
       if(header)gsap.set(header,{yPercent:-105,opacity:0});
@@ -74,7 +74,7 @@ export default function SiteShell({children,playlistId,tracks,timezone,trailAsse
   // On scrollable content routes, reveal navigation on upward motion.
   useEffect(()=>{
     setHeaderHidden(false);
-    if(path!=="/commissions" && path!=="/about")return;
+    if(!["/commissions","/about","/gallery"].includes(path))return;
     let lastY=Math.max(0,window.scrollY);
     let frame=0;
     const check=()=>{
@@ -103,8 +103,8 @@ export default function SiteShell({children,playlistId,tracks,timezone,trailAsse
     const target=event.target instanceof Element?event.target.closest(".commission-status,.commission-queue,.tagline,.flower-box"):null;
     if(target && !(event.relatedTarget instanceof Node && target.contains(event.relatedTarget)))playSfx("play");
   }}>
-    <div className={`site-viewport${path==="/commissions"?" is-commissions":path==="/about"?" is-about":""}`} ref={viewportRef} data-intro="pending">
-    <header className="site-header" data-scroll-hidden={(path==="/commissions"||path==="/about")&&headerHidden}>
+    <div className={`site-viewport${path==="/commissions"?" is-commissions":path==="/about"?" is-about":path==="/gallery"?" is-gallery":""}`} ref={viewportRef} data-intro="pending">
+    <header className="site-header" data-scroll-hidden={(["/commissions","/about","/gallery"].includes(path))&&headerHidden}>
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} onClick={event=>{playSfx("video-game");wipe.navigate(event,href)}} aria-current={path===href?"page":undefined} className={path===href?"active":""}><span className="nav-label">{label}</span></Link>)}
       </nav>

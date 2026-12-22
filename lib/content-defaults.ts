@@ -56,3 +56,11 @@ export const homeStickerSlots=[
 ] as const;
 export type HomeSticker={id:string;label:string;src:string;mobileSrc?:string;width:number;height:number};
 export const defaultCommissionArt={src:"/assets/commission-character.png",alt:"Jirapu Kei character illustration"};
+
+export type GalleryImage={key:string;src:string;alt:string;width:number;height:number;smallSrc?:string};
+// Keep the page useful before the first gallery is published.
+export const defaultGallery:GalleryImage[]=[
+  {key:"portrait",src:"/assets/about-photo.png",alt:"Jirapu Kei portrait illustration",width:251,height:338},
+  {key:"character",src:"/assets/character.png",alt:"Jirapu Kei character illustration",width:534,height:534},
+  {key:"chibi",src:"/assets/commission-character.png",alt:"Jirapu Kei chibi illustration",width:517,height:517},
+];
