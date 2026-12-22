@@ -68,7 +68,26 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   padding:.52cqw 1.33cqw;border:clamp(1.5px,.174cqw,3px) solid var(--berry);background:var(--paper-pink);
   border-radius:clamp(4px,.55cqw,9px);
   color:white;letter-spacing:-.04em;font-size:clamp(9px,.926cqw,16px);line-height:1.05;
-  -webkit-text-stroke:clamp(2px,.23cqw,3.8px) var(--berry);paint-order:stroke fill;
+  --text-outline:clamp(1px,.115cqw,1.9px);
+  -webkit-text-stroke:0;
+  /* A circular ring of shadows creates soft, rounded outline joins. */
+  text-shadow:
+    calc(var(--text-outline) * 1.0000) 0px 0 var(--berry),
+    calc(var(--text-outline) * 0.9239) calc(var(--text-outline) * 0.3827) 0 var(--berry),
+    calc(var(--text-outline) * 0.7071) calc(var(--text-outline) * 0.7071) 0 var(--berry),
+    calc(var(--text-outline) * 0.3827) calc(var(--text-outline) * 0.9239) 0 var(--berry),
+    0px calc(var(--text-outline) * 1.0000) 0 var(--berry),
+    calc(var(--text-outline) * -0.3827) calc(var(--text-outline) * 0.9239) 0 var(--berry),
+    calc(var(--text-outline) * -0.7071) calc(var(--text-outline) * 0.7071) 0 var(--berry),
+    calc(var(--text-outline) * -0.9239) calc(var(--text-outline) * 0.3827) 0 var(--berry),
+    calc(var(--text-outline) * -1.0000) 0px 0 var(--berry),
+    calc(var(--text-outline) * -0.9239) calc(var(--text-outline) * -0.3827) 0 var(--berry),
+    calc(var(--text-outline) * -0.7071) calc(var(--text-outline) * -0.7071) 0 var(--berry),
+    calc(var(--text-outline) * -0.3827) calc(var(--text-outline) * -0.9239) 0 var(--berry),
+    0px calc(var(--text-outline) * -1.0000) 0 var(--berry),
+    calc(var(--text-outline) * 0.3827) calc(var(--text-outline) * -0.9239) 0 var(--berry),
+    calc(var(--text-outline) * 0.7071) calc(var(--text-outline) * -0.7071) 0 var(--berry),
+    calc(var(--text-outline) * 0.9239) calc(var(--text-outline) * -0.3827) 0 var(--berry);
 }
 .flower-box {
   border:clamp(1.5px,.169cqw,2.9px) solid var(--berry);width:2.144cqw;aspect-ratio:1;
