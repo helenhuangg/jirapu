@@ -16,8 +16,8 @@ export default function Home() {
       <img className="brand-logo" src="/assets/logo.png" alt="Jirapu Kei" draggable={false} />
       <div className="brand-row flex items-center">
         <div className="tagline">Marvel Rivals Modder &amp; Multi-Media Artist</div>
-        <div className="flower-box aqua"><img src="/assets/flower.png" alt="" draggable={false}/></div>
-        <div className="flower-box pink"><img src="/assets/flower.png" alt="" draggable={false}/></div>
+        <div className="flower-box aqua social" title="Discord"><img src="/assets/discord.svg" alt="Discord" draggable={false}/></div>
+        <div className="flower-box pink social" title="Ko-fi"><img src="/assets/kofi.svg" alt="Ko-fi" draggable={false}/></div>
         <div className="flower-box aqua"><img src="/assets/flower.png" alt="" draggable={false}/></div>
       </div>
     </section>
