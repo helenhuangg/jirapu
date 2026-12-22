@@ -49,6 +49,15 @@ function shuffleRest(current: number) {
 
 export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   const embedHost = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<HTMLElement>(null);
+  const [touchExpanded, setTouchExpanded] = useState(false);
+  useEffect(() => {
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !playerRef.current?.contains(event.target)) setTouchExpanded(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
   const controller = useRef<Controller | null>(null);
   const currentIndex = useRef(0);
   const order = useRef<number[]>([...normalOrder]);
@@ -192,10 +201,20 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
     ? Math.max(0, Math.min(100, playback.position / playback.duration * 100))
     : 0;
 
-  return <aside className="player-wrap" aria-label="Music player">
+  return <aside ref={playerRef} className="player-wrap" aria-label="Music player">
     {/* The supported Spotify Embed interface provides the actual stream; our controls select tracks. */}
     <div className="spotify-engine" ref={embedHost} aria-hidden="true" inert />
-    <div className="music-shell">
+    <div className="music-shell" data-expanded={touchExpanded} onPointerDown={event => {
+      if (event.pointerType !== "mouse") setTouchExpanded(true);
+    }}>
+      <div className="control-wheel">
+        <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
+        <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => step(-1)}><img src="/assets/previous.png" alt="" /></button>
+        <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => step(1)}><img src="/assets/next.png" alt="" /></button>
+        <button className="play-wheel wheel-control" aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
+          <img src="/assets/button.png" alt="" /><span className={isPlaying ? "pause-mark" : "play-mark"} aria-hidden="true" />
+        </button>
+      </div>
       <div className="music-screen">
         <a className="track-title" href={`https://open.spotify.com/track/${track.id}`}
           target="_blank" rel="noreferrer" title={`${track.title} — ${track.artist} · Open on Spotify`}
@@ -214,16 +233,6 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
           <button onClick={toggleRepeat} aria-label={repeat ? "Disable repeat" : "Repeat current track"}
             aria-pressed={repeat} className={repeat ? "music-mode-active" : ""}><img src="/assets/repeat.png" alt="" /></button>
         </div>
-      </div>
-      <div className="control-wheel">
-        <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
-        <button disabled className="volume-up wheel-control" aria-label="Device volume up (use system volume)" title="Use your device volume">+</button>
-        <button disabled className="volume-down wheel-control" aria-label="Device volume down (use system volume)" title="Use your device volume">−</button>
-        <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => step(-1)}><img src="/assets/previous.png" alt="" /></button>
-        <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => step(1)}><img src="/assets/next.png" alt="" /></button>
-        <button className="play-wheel wheel-control" aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
-          <img src="/assets/button.png" alt="" /><span className={isPlaying ? "pause-mark" : "play-mark"} aria-hidden="true" />
-        </button>
       </div>
     </div>
     <div className="player-status" aria-live="polite">{status}{status && <a href={`https://open.spotify.com/playlist/${playlistId}`} target="_blank" rel="noreferrer"> Open Spotify ↗</a>}</div>
