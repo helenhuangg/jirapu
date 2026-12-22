@@ -22,7 +22,9 @@ export default function MusicPlayer({playlistId:PLAYLIST_ID}:{playlistId:string}
     const install=(api:SpotifyApi)=>{
       if(!active||!embedHost.current||controller.current)return;
       window.spotifyIframeApi=api;
-      api.createController(embedHost.current,{uri:SPOTIFY_URI,width:"100%",height:352,theme:"0"},c=>{
+      const mount=document.createElement("div");
+      embedHost.current.replaceChildren(mount);
+      api.createController(mount,{uri:SPOTIFY_URI,width:"100%",height:352,theme:"0"},c=>{
         if(!active){c.destroy();return}
         controller.current=c;
         c.addListener("ready",()=>{if(active){setReady(true);setFallback(false)}});
