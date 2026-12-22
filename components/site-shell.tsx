@@ -2,12 +2,51 @@
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import MusicPlayer from "./music-player";
-import {useEffect,useState} from "react";
+import {useEffect,useLayoutEffect,useRef,useState} from "react";
+import gsap from "gsap";
 
 const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId}:{children:React.ReactNode;playlistId:string}) {
   const path=usePathname();
   const [now,setNow]=useState("");
+  const viewportRef=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const viewport=viewportRef.current;
+    if(!viewport)return;
+    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+    if(reduced.matches){viewport.dataset.intro="done";return;}
+    const context=gsap.context(()=>{
+      const logo=viewport.querySelector(".brand-logo");
+      const header=viewport.querySelector(".site-header");
+      const boxes=viewport.querySelectorAll(".brand-row > *");
+      const stickers=viewport.querySelectorAll(".sticker");
+      const player=viewport.querySelector(".player-wrap");
+      // Set every starting pose before showing the first frame.
+      gsap.set(viewport,{clipPath:"circle(0vmax at 50% 50%)"});
+      if(logo)gsap.set(logo,{"--entrance-y":"55px","--entrance-scale":.96,opacity:0});
+      if(header)gsap.set(header,{yPercent:-105,opacity:0});
+      if(boxes.length)gsap.set(boxes,{"--entrance-y":"-30px",opacity:0});
+      if(stickers.length)gsap.set(stickers,{"--entrance-scale":.25,opacity:0});
+      if(player)gsap.set(player,{opacity:0});
+
+      // Overlap the movements instead of waiting for each to finish.
+      const intro=gsap.timeline({
+        onComplete:()=>{viewport.dataset.intro="done";}
+      });
+      intro.to(viewport,{clipPath:"circle(150vmax at 50% 50%)",duration:.85,ease:"power3.inOut",clearProps:"clipPath"},0);
+      if(logo)intro.to(logo,{"--entrance-y":"0px","--entrance-scale":1,opacity:1,duration:1.05,ease:"elastic.out(1,0.64)"},.36);
+      if(header)intro.to(header,{yPercent:0,opacity:1,duration:.64,ease:"power3.out",clearProps:"transform,opacity"},.74);
+      if(boxes.length)intro.to(boxes,{"--entrance-y":"0px",opacity:1,duration:.62,stagger:.075,ease:"back.out(1.7)"},.95);
+      if(stickers.length)intro.to(stickers,{"--entrance-scale":1,opacity:1,duration:.65,stagger:.105,ease:"back.out(2.1)"},1.12);
+      if(player)intro.to(player,{opacity:1,duration:.34,ease:"power2.out"},1.55);
+      viewport.dataset.intro="running";
+    },viewport);
+    const stopForReducedMotion=()=>{
+      if(reduced.matches){context.revert();viewport.dataset.intro="done";}
+    };
+    reduced.addEventListener("change",stopForReducedMotion);
+    return ()=>{reduced.removeEventListener("change",stopForReducedMotion);context.revert();};
+  },[]);
   useEffect(()=>{
     const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
     const update=()=>setNow(format.format(new Date()));
@@ -16,7 +55,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     return ()=>clearInterval(interval);
   },[]);
   return <div className="site-shell relative isolate overflow-hidden">
-    <div className="site-viewport">
+    <div className="site-viewport" ref={viewportRef} data-intro="pending">
     <header className="site-header">
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}

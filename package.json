@@ -2,7 +2,24 @@
   "name": "jirapu",
   "version": "0.1.0",
   "private": true,
-  "scripts": {"dev":"next dev --webpack --hostname 127.0.0.1","build":"next build --webpack","start":"next start --hostname 127.0.0.1","typecheck":"tsc --noEmit"},
-  "dependencies":{"next":"16.1.6","react":"19.2.3","react-dom":"19.2.3"},
-  "devDependencies":{"@tailwindcss/postcss":"4.2.1","tailwindcss":"4.2.1","typescript":"5.9.3","@types/node":"^20","@types/react":"^19","@types/react-dom":"^19"}
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "gsap": "3.13.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.1",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
 }

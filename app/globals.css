@@ -184,3 +184,16 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
+
+/* Entrance motion uses independent translate/scale so hover and drag stay separate. */
+.brand-logo,.brand-row > * {translate:0 var(--entrance-y,0px);scale:var(--entrance-scale,1)}
+.sticker {scale:var(--entrance-scale,1)}
+@media (prefers-reduced-motion:no-preference) {
+  /* A delayed CSS fallback also reveals the page if hydration is slow or unavailable. */
+  .site-viewport[data-intro="pending"] {animation:entrance-fallback-wipe .8s 1.5s both}
+  .site-viewport[data-intro="pending"] :is(.brand-logo,.site-header,.brand-row > *,.sticker,.player-wrap) {
+    animation:entrance-fallback-show .45s 1.9s both;
+  }
+}
+@keyframes entrance-fallback-wipe {from{clip-path:circle(0vmax at 50% 50%)}to{clip-path:circle(150vmax at 50% 50%)}}
+@keyframes entrance-fallback-show {from{opacity:0}to{opacity:1}}
