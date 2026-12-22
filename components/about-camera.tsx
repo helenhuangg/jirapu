@@ -41,6 +41,6 @@ export default function AboutCamera() {
       <button type="button" className="camera-control camera-set" aria-label="Advance picture" onClick={()=>navigate(1)}/>
       <span className="sr-only" aria-live="polite">Picture {view.index+1} of {photos.length}: {photo.alt}</span>
     </div>
-    <figcaption className="camera-hint" data-hidden={view.sequence>0}>press buttons to interact!</figcaption>
+    <figcaption className="camera-hint" data-hidden={view.sequence>0} aria-hidden={view.sequence>0}><img src="/assets/about-camera-hint.png" alt="press buttons to interact!" width={283} height={28} draggable={false}/></figcaption>
   </figure>;
 }

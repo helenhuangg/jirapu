@@ -14,7 +14,7 @@
 .is-commissions .player-wrap {position:fixed}
 .commissions-stage {
   position:relative;z-index:4;
-  padding:6.9cqw 0 clamp(100px,10cqw,180px);
+  padding:var(--content-title-offset) 0 clamp(100px,10cqw,180px);
   --commission-cream:#fffae1;
 }
 .commission-intro {display:flex;flex-direction:column;align-items:center;gap:1.78cqw}
@@ -81,7 +81,7 @@
 }
 @media (max-width:700px) {
   .site-viewport.is-commissions {background-image:radial-gradient(circle,#fffae1 0 2.5px,transparent 3px),radial-gradient(circle,#fffae1 0 2.5px,transparent 3px);background-size:26px 46px;background-position:0 0,13px 23px}
-  .commissions-stage {padding:28px 0 105px}
+  .commissions-stage {padding:var(--content-title-offset) 0 105px}
   .commission-intro {gap:12px}
   .commission-intro h1 {width:min(86%,480px)}
   .commission-status-row {gap:8px;transform:none}

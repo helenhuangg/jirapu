@@ -4,6 +4,7 @@
   --paper-blue: #d4e8eb;
   --paper-pink: #f1cfdd;
   --berry: #8f3146;
+  --content-title-offset:6.9cqw;
   color-scheme: light;
 }
 @font-face {font-family: Allo;src:url("/fonts/Allo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -259,3 +260,5 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 }
 .pastel-card-dots {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible;pointer-events:none}
 .pastel-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
+
+@media (max-width:700px) { :root { --content-title-offset:28px } }
