@@ -12,7 +12,7 @@ const sections = [
 
 export default function AboutPage() {
   return <main className="about-stage" aria-label="About">
-    <h1 className="about-heading"><img src="/assets/about-heading.png" alt="About" width={301} height={178} draggable={false}/></h1>
+    <h1 className="about-heading"><span className="title-sticker-art"><img src="/assets/about-heading.png" alt="About" width={301} height={178} draggable={false}/><img className="title-lettering" src="/assets/about-lettering.png" alt="" aria-hidden="true" width={243} height={117} draggable={false}/></span></h1>
     <div className="about-layout">
       <AboutCamera />
       <section className="pastel-card about-card" aria-label="About Jira and Essa">

@@ -24,7 +24,7 @@ export default function AboutCamera() {
   };
   const photo=photos[view.index];
   return <figure className="about-camera">
-    <div className="camera-body" role="group" aria-label="Camera photo carousel"
+    <div className="camera-body" data-show-hint={view.sequence===0} role="group" aria-label="Camera photo carousel"
       onKeyDown={event=>{
         if (event.key==="ArrowLeft" || event.key==="ArrowUp") {event.preventDefault();navigate(-1);}
         if (event.key==="ArrowRight" || event.key==="ArrowDown") {event.preventDefault();navigate(1);}

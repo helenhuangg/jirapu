@@ -42,7 +42,7 @@ function CommissionCard({title, entries, tone}: {title: string; entries: {title:
 export default function CommissionsPage() {
   return <CommissionEntrance>
     <div className="commission-intro">
-      <h1><img src="/assets/commission-heading.png" alt="Terms of Service" draggable={false} width={712} height={196}/></h1>
+      <h1><span className="title-sticker-art"><img src="/assets/commission-heading.png" alt="Terms of Service" draggable={false} width={712} height={196}/><img className="title-lettering" src="/assets/commission-lettering.png" alt="" aria-hidden="true" width={654} height={135} draggable={false}/></span></h1>
       <div className="commission-status-row">
         <div className="commission-status" aria-label="Commission status: opened">
           <span>COMMISSION STATUS</span><span>opened</span>

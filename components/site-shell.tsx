@@ -93,8 +93,8 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
   return <>
   <svg aria-hidden="true" focusable="false" width="0" height="0" style={{position:"absolute"}}>
     <defs>
-      <filter id="heading-blue-to-pink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="-0.106838 -3.847578 4.954416 0 0  0.508547 2.767806 -2.276353 0 0  0.329060 1.143875 -0.472934 0 0  0 0 0 1 0"/></filter>
-      <filter id="heading-pink-to-blue" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="6.886364 20.462121 -26.348485 0 0  -2.704545 -8.401515 12.106061 0 0  -1.750000 -6.083333 8.833333 0 0  0 0 0 1 0"/></filter>
+      <filter id="lettering-white-to-pink" colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".9464286" intercept=".030042"/><feFuncG type="linear" slope=".8058252" intercept=".037311"/><feFuncB type="linear" slope=".8324324" intercept=".046000"/></feComponentTransfer></filter>
+      <filter id="lettering-white-to-blue" colorInterpolationFilters="sRGB"><feComponentTransfer><feFuncR type="linear" slope=".6160714" intercept=".2153046"/><feFuncG type="linear" slope=".8883495" intercept=".0214544"/><feFuncB type="linear" slope=".8918919" intercept=".0296769"/></feComponentTransfer></filter>
     </defs>
   </svg>
   <div className="site-shell relative isolate overflow-hidden" onPointerOver={event=>{

@@ -26,16 +26,19 @@
 .camera-art {width:100%;height:100%;display:block;user-select:none;pointer-events:none}
 .camera-screen {position:absolute;left:11.57%;top:20.55%;width:51.86%;height:70.86%;border-radius:9% / 6.7%;overflow:hidden;background:#e8dce7;isolation:isolate}
 .camera-slide {position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none;background:#e8dce7}
-.camera-slide[data-previous="true"] {visibility:visible;z-index:1}
+.camera-slide[data-previous="true"] {visibility:visible;z-index:1;animation:photo-exit-next .38s cubic-bezier(.22,.75,.25,1) both}
+.camera-slide[data-previous="true"][data-direction="previous"] {animation-name:photo-exit-previous}
 .camera-slide[data-active="true"] {visibility:visible;z-index:2}
 .camera-photo {position:absolute;display:block;width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none;max-width:none}
  /* Portrait crops of the interim transparent illustrations, rather than letterboxing entire stickers. */
 .camera-photo[data-crop="commission"] {width:295.43%;height:auto;left:-97.14%;top:-42.37%}
 .camera-photo[data-crop="character"] {width:445%;height:auto;left:-180.83%;top:-64.98%}
-.camera-slide[data-transition="true"] {animation:photo-next .32s cubic-bezier(.22,.75,.25,1) both}
+.camera-slide[data-transition="true"] {animation:photo-next .38s cubic-bezier(.22,.75,.25,1) both}
 .camera-slide[data-transition="true"][data-direction="previous"] {animation-name:photo-previous}
 @keyframes photo-next {from{transform:translate3d(100%,0,0)}to{transform:translate3d(0,0,0)}}
 @keyframes photo-previous {from{transform:translate3d(-100%,0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes photo-exit-next {from{transform:translate3d(0,0,0)}to{transform:translate3d(-100%,0,0)}}
+@keyframes photo-exit-previous {from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}
 .camera-control {position:absolute;border:0;border-radius:50%;background:transparent;padding:0;touch-action:manipulation;transition:background .15s,box-shadow .15s}
 .camera-control:active {background:#8f31461c;box-shadow:inset 0 2px 8px #4c273850}
 .camera-up {left:69.8%;top:28.4%;width:12.6%;height:12.6%}
@@ -48,7 +51,7 @@
 .camera-hint img {display:block;width:58.5%;max-width:283px;height:auto;margin:auto;user-select:none}
 .camera-hint[data-hidden="true"] {opacity:0}
 @media (hover:hover) and (pointer:fine) {
-  .about-heading:hover img {animation:logo-bounce .72s cubic-bezier(.22,.75,.25,1) both}
+  .about-heading:hover .title-sticker-art {animation:logo-bounce .72s cubic-bezier(.22,.75,.25,1) both}
   .camera-control:hover {background:#ffffff45}
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -95,4 +98,19 @@
 @media (min-width:700px) and (max-width:1024px) {
   .about-layout {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
   .about-card {min-height:310px}
+}
+
+/* Two little pulse indicators introduce the physical camera controls. */
+.camera-body[data-show-hint="true"] :is(.camera-up,.camera-down)::before {
+  content:"";position:absolute;inset:-2px;border:1.5px solid var(--berry);border-radius:50%;
+  opacity:.72;pointer-events:none;animation:camera-cue-pulse 1.55s ease-out infinite;
+}
+.camera-body[data-show-hint="true"] :is(.camera-up,.camera-down)::after {
+  content:"";position:absolute;right:-5%;top:-4%;width:clamp(6px,1cqw,10px);aspect-ratio:1;border-radius:50%;
+  background:var(--berry);border:1.5px solid white;box-shadow:0 1px 3px #8f314633;pointer-events:none;
+}
+.camera-body[data-show-hint="true"] .camera-down::before {animation-delay:.18s}
+@keyframes camera-cue-pulse {0%{opacity:.86;transform:scale(.94)}75%,100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce) {
+  .camera-body[data-show-hint="true"] :is(.camera-up,.camera-down)::before {animation:none}
 }

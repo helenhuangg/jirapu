@@ -35,7 +35,7 @@
   84% {transform:translateY(-2px) scale(.995,1.016)}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .commission-intro h1:hover img {animation:commission-title-wiggle .72s cubic-bezier(.22,.75,.25,1) both}
+  .commission-intro h1:hover .title-sticker-art {animation:commission-title-wiggle .72s cubic-bezier(.22,.75,.25,1) both}
 }
 .commission-status-row {display:flex;align-items:center;gap:1.37cqw;transform:translateX(-.5cqw)}
 .commission-status,.commission-queue {

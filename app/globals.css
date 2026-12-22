@@ -279,8 +279,12 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .mobile-page-slide > div {position:absolute;inset:-15% -8%;background:var(--paper-pink);border-radius:50% / 9%;will-change:transform;transform:translate3d(0,0,0)}
 @media (prefers-reduced-motion:reduce) {.mobile-page-slide{display:none!important}}
 .sticker[data-touch="true"].is-lifting .sticker-paper {transform:none;filter:none}
-.about-heading img {filter:url(#heading-blue-to-pink)}
-.commission-intro h1 img {filter:url(#heading-pink-to-blue)}
+/* Original Figma sticker artwork, with its separate thin lettering layer
+   aligned to the original exported pixels (26px, 25px). */
+.title-sticker-art {position:relative;display:block;transform-origin:50% 65%}
+.title-sticker-art .title-lettering {position:absolute;height:auto;pointer-events:none}
+.about-heading .title-lettering {left:8.637874%;top:14.044944%;width:80.730897%;filter:url(#lettering-white-to-pink)}
+.commission-intro .title-lettering {left:3.651685%;top:12.755102%;width:91.853933%;filter:url(#lettering-white-to-blue)}
 
 /* Mid-size devices have their own density, rather than enlarging the phone
    layout or shrinking the desktop canvas. */
@@ -305,4 +309,9 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 @media (min-width:520px) and (max-width:1024px) and (max-height:500px) and (orientation:landscape) {
   .brand-logo {width:min(31cqw,38svh,300px)}
   .sticker-character {top:42%;width:min(22cqw,43svh,200px)}
+}
+
+@media (max-width:1024px), (hover:none) and (pointer:coarse) {
+  .site-header a {-webkit-text-stroke:2.8px var(--berry)}
+  .site-header a.active .nav-label {-webkit-text-stroke:0}
 }
