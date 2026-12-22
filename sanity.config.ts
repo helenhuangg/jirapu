@@ -3,8 +3,7 @@ import {defineConfig} from "sanity";
 import {structureTool} from "sanity/structure";
 import {schemaTypes} from "./sanity/schema";
 
-const projectId=process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-const dataset=process.env.NEXT_PUBLIC_SANITY_DATASET||"production";
+import {projectId,dataset} from "./sanity/env";
 const sections=[
   ["homeContent","Home"],["commissionContent","Commissions"],["aboutContent","About"],["musicContent","Music player"],["footerContent","Footer"]
 ] as const;

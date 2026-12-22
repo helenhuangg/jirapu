@@ -1,4 +1,5 @@
 import {cache} from "react";
+import {projectId,dataset} from "@/sanity/env";
 import {defaultHome,defaultCommissions,defaultAbout,defaultPhotos,defaultMusic,defaultFooter,spotifyId,safeLink,type CameraPhoto,type MusicTrack} from "./content-defaults";
 import {musicQueue} from "./music-queue";
 import {getPlaylistId} from "./supabase";
@@ -20,8 +21,6 @@ type RawContent={
 
 export const getSiteContent=cache(async()=>{
   let data:RawContent={};
-  const projectId=process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  const dataset=process.env.NEXT_PUBLIC_SANITY_DATASET||"production";
   if(projectId&&/^[a-z0-9]+$/.test(projectId)&&/^[a-z0-9_-]+$/.test(dataset)){
     try{
       const url=new URL(`https://${projectId}.api.sanity.io/v2025-02-19/data/query/${dataset}`);

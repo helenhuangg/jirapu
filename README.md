@@ -38,9 +38,9 @@ Original artwork from the supplied Figma design, individually exported as transp
 
 ## Editing content with Sanity
 
-Create a free Sanity project with a public `production` dataset. Set
-`NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in Vercel
-and redeploy. In Sanity Manage → API → CORS origins, allow
+Jirapu uses Sanity project `r7aknjtw` with a public `production` dataset.
+The public identifiers are configured in `sanity/env.ts`; optional
+`NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` override them. In Sanity Manage → API → CORS origins, allow
 `https://jirapu.vercel.app` with credentials (and your local development
 origin if needed). No write token is needed; Studio uses Sanity authentication.
 
