@@ -22,7 +22,7 @@ The home page uses individually exported Figma artwork. The other routes are int
 
 ## Spotify
 
-Set `NEXT_PUBLIC_SPOTIFY_PLAYLIST_ID` in `.env.local` to change the playlist. Spotify may require login or restrict playback to previews, depending on the listener. Some controls are not exposed by the iFrame API; those open the native Spotify embed instead. The design's initial song label is decorative until playback begins.
+The player uses individual Spotify track embeds, an editable queue in `lib/music-queue.ts`, and the official iFrame API. The queue is a snapshot of the public 23-track playlist, so future playlist edits need updating the queue (later via Sanity). Playback availability and preview length depend on the listener and Spotify. Shuffle and repeat are managed in the site's queue. Volume is controlled by the device because the embed API does not expose volume commands. The song title links back to Spotify.
 
 ## Supabase
 
