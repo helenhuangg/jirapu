@@ -209,6 +209,8 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
     }}>
       <div className="control-wheel">
         <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
+        <button disabled className="volume-up wheel-control" aria-label="Volume up (use device volume)" title="Use your device volume">+</button>
+        <button disabled className="volume-down wheel-control" aria-label="Volume down (use device volume)" title="Use your device volume">−</button>
         <button className="prev wheel-control" disabled={!ready} aria-label="Previous track" onClick={() => step(-1)}><img src="/assets/previous.png" alt="" /></button>
         <button className="next wheel-control" disabled={!ready} aria-label="Next track" onClick={() => step(1)}><img src="/assets/next.png" alt="" /></button>
         <button className="play-wheel wheel-control" aria-label={isPlaying ? "Pause" : "Play"} onClick={togglePlay}>
