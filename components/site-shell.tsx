@@ -15,6 +15,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     return ()=>clearInterval(interval);
   },[]);
   return <div className="site-shell relative isolate overflow-hidden">
+    <div className="site-viewport">
     <header className="site-header">
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
@@ -22,10 +23,11 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     </header>
     {children}
     <div className="page-fade" aria-hidden="true" />
+    <MusicPlayer playlistId={playlistId} />
+    </div>
     <footer className="site-footer">
       <div>{now||"Location/Time"}</div>
       <div>Made with lots of love by <strong>Helen</strong></div>
     </footer>
-    <MusicPlayer playlistId={playlistId} />
   </div>
 }
