@@ -24,7 +24,17 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   position:relative;
   height:100dvh;
   overflow:hidden;
-  background:repeating-linear-gradient(90deg,var(--paper-blue) 0,var(--paper-blue) 3.7037%,#fff 3.7037%,#fff 7.4074%);
+  background:repeating-linear-gradient(90deg,var(--paper-blue) 0,var(--paper-blue) 2.5%,#fff 2.5%,#fff 5%);
+}
+/* Smaller, shared polka-dot paper on the content pages. */
+.site-viewport:is(.is-commissions,.is-about,.is-gallery) {
+  --dot-radius:clamp(1.5px,.25cqw,4px);
+  --dot-edge:calc(var(--dot-radius) + .4px);
+  --dot-step-x:clamp(18px,2.2cqw,36px);
+  --dot-step-y:calc(var(--dot-step-x) * 1.72);
+  background-image:radial-gradient(circle,#fffae1 0 var(--dot-radius),transparent var(--dot-edge)),radial-gradient(circle,#fffae1 0 var(--dot-radius),transparent var(--dot-edge));
+  background-size:var(--dot-step-x) var(--dot-step-y);
+  background-position:0 0,calc(var(--dot-step-x) / 2) calc(var(--dot-step-y) / 2);
 }
 .site-header {
   position:absolute;inset:0 0 auto;z-index:40;height:5.6713cqw;min-height:54px;

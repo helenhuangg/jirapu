@@ -2,9 +2,6 @@
 .site-viewport.is-about {
   min-height:100dvh;height:auto;overflow:visible;
   background-color:#f9d7e0;
-  background-image:radial-gradient(circle,#fffae1 0 .36cqw,transparent .40cqw),radial-gradient(circle,#fffae1 0 .36cqw,transparent .40cqw);
-  background-size:3.156cqw 5.43cqw;
-  background-position:1.02cqw .99cqw,2.598cqw 3.705cqw;
 }
 .is-about .site-header {position:sticky;top:0;background:var(--paper-blue);translate:0 0;transition:translate .28s cubic-bezier(.2,.75,.25,1)}
 .is-about[data-intro="done"] .site-header[data-scroll-hidden="true"]:not(:has(:focus-visible)) {translate:0 -105%}
@@ -67,7 +64,6 @@
   .about-card {padding:28px}
 }
 @media (max-width:700px) {
-  .site-viewport.is-about {background-image:radial-gradient(circle,#fffae1 0 2.5px,transparent 3px),radial-gradient(circle,#fffae1 0 2.5px,transparent 3px);background-size:26px 46px;background-position:0 0,13px 23px}
   .about-stage {padding:var(--content-title-offset) 0 105px}
   .about-heading {width:min(45%,240px)}
   .about-layout {width:min(82%,420px);margin:24px auto 0;grid-template-columns:1fr;gap:35px}
