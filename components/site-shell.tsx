@@ -2,13 +2,14 @@
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 import MusicPlayer from "./music-player";
+import CursorTrail from "./cursor-trail";
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import gsap from "gsap";
 import {preloadSfx} from "@/lib/sfx";
 import {usePageWipe} from "./page-wipe";
 
 const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"],["about","/about"]] as const;
-export default function SiteShell({children,playlistId}:{children:React.ReactNode;playlistId:string}) {
+export default function SiteShell({children,playlistId,trailAssets}:{children:React.ReactNode;playlistId:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
   const [now,setNow]=useState("");
@@ -97,6 +98,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
       <div>Made with lots of love by <a href="https://helens.design" target="_blank" rel="noopener noreferrer">Helen</a></div>
     </footer>
   </div>
+  <CursorTrail assets={trailAssets} />
   {wipe.overlay}
   </>
 }

@@ -53,8 +53,8 @@
   .commission-queue:hover span {transform:translateX(2px) scale(1.1)}
 }
 .commission-layout {
-  width:57.5%;margin:7.7cqw 0 0 18.6%;
-  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(265px,1fr);
+  width:min(78%,1280px);margin:7.7cqw auto 0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,1.1fr);
   align-items:start;gap:6.3cqw;
 }
 .commission-character {container-type:inline-size;align-self:stretch;padding-top:2.5cqw}
@@ -66,19 +66,21 @@
 .commission-character-art:hover .commission-speech,.commission-character-art:focus .commission-speech {opacity:1;transform:translateY(0) scale(1)}
 .commission-cards {display:flex;flex-direction:column;gap:9.75cqw;min-width:0}
 .commission-card {
-  position:relative;isolation:isolate;background:#f9d7e0;border:clamp(1.5px,.174cqw,3px) dashed var(--berry);
+  position:relative;isolation:isolate;background:#f9d7e0;border:0;
   border-radius:clamp(17px,1.74cqw,30px);
   padding:clamp(20px,2.083cqw,36px);min-height:34.2cqw;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;letter-spacing:-.04em;line-height:1.2;
+  text-align:center;letter-spacing:-.015em;line-height:1.5;
   box-shadow:0 0 14px 11px #ffffffd9;
 }
+.commission-card-dots {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible;pointer-events:none}
+.commission-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
 .commission-card--cream {background:var(--commission-cream)}
-.commission-card h2 {font-size:clamp(14px,1.157cqw,20px);font-weight:600;margin:0 0 clamp(17px,1.85cqw,32px)}
+.commission-card h2 {font-size:clamp(20px,1.6cqw,29px);font-weight:700;margin:0 0 clamp(17px,1.85cqw,32px)}
 .commission-card-entries {display:flex;flex-direction:column;gap:clamp(18px,1.85cqw,32px);width:100%}
 .commission-entry {display:flex;flex-direction:column;gap:clamp(4px,.405cqw,7px)}
-.commission-entry h3 {font-size:clamp(12px,.926cqw,16px);font-weight:500;color:#fb0067;margin:0}
-.commission-entry p {font-size:clamp(10px,.694cqw,12px);margin:0}
+.commission-entry h3 {font-size:clamp(16px,1.23cqw,21px);font-weight:600;color:#b71955;margin:0}
+.commission-entry p {font-size:clamp(15px,1.12cqw,19px);margin:0}
 @media (max-width:900px) {
   .commission-layout {width:76%;margin-inline:auto;gap:5cqw}
 }
@@ -95,9 +97,9 @@
   .commission-character-art {position:relative;top:auto;width:100%}
   .commission-cards {width:100%;gap:42px}
   .commission-card {padding:26px 24px}
-  .commission-card h2 {font-size:18px}
-  .commission-entry h3 {font-size:14px}
-  .commission-entry p {font-size:12px}
+  .commission-card h2 {font-size:21px}
+  .commission-entry h3 {font-size:16px}
+  .commission-entry p {font-size:15px}
 }
 
 /* One-shot, springy commissions entrances. Independent translate/scale/rotate
