@@ -92,7 +92,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .sticker-paper.has-landed {animation:stick-drop 400ms cubic-bezier(.15,.65,.3,1) both}
 .sticker.is-lifting .sticker-paper.has-landed {animation:none}
 @keyframes stick-drop {0%{transform:scale(1.07) rotate(-1deg) translateY(-4px);filter:drop-shadow(5px 9px 6px #45384440)}48%{transform:scale(.975,1.015) translateY(1px);filter:drop-shadow(1px 1px 1px #45384416)}73%{transform:scale(1.014,.994)}100%{transform:scale(1);filter:none}}
-.player-wrap {position:absolute;z-index:35;right:1.6%;bottom:10.35%;width:19.6%;min-width:190px;max-width:375px;container-type:inline-size}
+.player-wrap {position:absolute;z-index:35;right:1.6%;bottom:clamp(16px,2.4vh,28px);width:19.6%;min-width:190px;max-width:375px;container-type:inline-size}
 .music-shell {position:relative;display:flex;align-items:center;gap:3.6cqw;aspect-ratio:389/142;padding:5.4cqw 4.1cqw;border:1px solid #d0d0d0;border-radius:999px;
   background:linear-gradient(180deg,white,#bbb);box-shadow:inset 0 2px 9px #0004}
 .music-screen {position:relative;width:67.2%;height:100%;border-radius:999px;border:1px solid #a7a7a7;background:linear-gradient(180deg,#fff,#d4e8eb 67%);box-shadow:inset 0 2px 9px #0004;color:#6c6c6c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;padding:2.5cqw 3cqw}
@@ -140,7 +140,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .sticker-character {left:49%;top:56%;width:56cqw;max-width:340px}
   .sticker-star-big {left:10%;top:64%;width:8cqw}
   .sticker-star-small {left:20%;top:69%;width:6cqw}
-  .player-wrap {width:50%;min-width:185px;max-width:270px;right:3%;bottom:8.5%}
+  .player-wrap {width:50%;min-width:185px;max-width:270px;right:3%;bottom:clamp(14px,2.4vh,24px)}
   .site-footer {min-height:90px;padding-left:5%;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce) {
