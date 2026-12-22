@@ -9,6 +9,7 @@ const links = [["home","/"],["commissions","/commissions"],["gallery","/gallery"
 export default function SiteShell({children,playlistId}:{children:React.ReactNode;playlistId:string}) {
   const path=usePathname();
   const [now,setNow]=useState("");
+  const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const viewport=viewportRef.current;
@@ -22,7 +23,8 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
       const stickers=viewport.querySelectorAll(".sticker");
       const player=viewport.querySelector(".player-wrap");
       // Set every starting pose before showing the first frame.
-      gsap.set(viewport,{clipPath:"circle(0vmax at 50% 50%)"});
+      const wipeOrigin=viewport.classList.contains("is-commissions")?"50% 50dvh":"50% 50%";
+      gsap.set(viewport,{clipPath:`circle(0vmax at ${wipeOrigin})`});
       if(logo)gsap.set(logo,{"--entrance-y":"55px","--entrance-scale":.96,opacity:0});
       if(header)gsap.set(header,{yPercent:-105,opacity:0});
       if(boxes.length)gsap.set(boxes,{"--entrance-y":"-30px",opacity:0});
@@ -33,7 +35,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
       const intro=gsap.timeline({
         onComplete:()=>{viewport.dataset.intro="done";}
       });
-      intro.to(viewport,{clipPath:"circle(150vmax at 50% 50%)",duration:.85,ease:"power3.inOut",clearProps:"clipPath"},0);
+      intro.to(viewport,{clipPath:`circle(150vmax at ${wipeOrigin})`,duration:.85,ease:"power3.inOut",clearProps:"clipPath"},0);
       if(logo)intro.to(logo,{"--entrance-y":"0px","--entrance-scale":1,opacity:1,duration:1.05,ease:"elastic.out(1,0.64)"},.36);
       if(header)intro.to(header,{yPercent:0,opacity:1,duration:.64,ease:"power3.out",clearProps:"transform,opacity"},.74);
       if(boxes.length)intro.to(boxes,{"--entrance-y":"0px",opacity:1,duration:.62,stagger:.075,ease:"back.out(1.7)"},.95);
@@ -47,6 +49,26 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
     reduced.addEventListener("change",stopForReducedMotion);
     return ()=>{reduced.removeEventListener("change",stopForReducedMotion);context.revert();};
   },[]);
+  // On the scrollable commission route, reveal navigation on upward motion.
+  useEffect(()=>{
+    setHeaderHidden(false);
+    if(path!=="/commissions")return;
+    let lastY=Math.max(0,window.scrollY);
+    let frame=0;
+    const check=()=>{
+      frame=0;
+      const y=Math.max(0,window.scrollY);
+      if(y<=8){setHeaderHidden(false);lastY=y;return;}
+      const delta=y-lastY;
+      // Accumulate small trackpad movements to avoid flickering on jitter.
+      if(Math.abs(delta)<6)return;
+      setHeaderHidden(delta>0);
+      lastY=y;
+    };
+    const onScroll=()=>{if(!frame)frame=requestAnimationFrame(check);};
+    window.addEventListener("scroll",onScroll,{passive:true});
+    return ()=>{window.removeEventListener("scroll",onScroll);if(frame)cancelAnimationFrame(frame);};
+  },[path]);
   useEffect(()=>{
     const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
     const update=()=>setNow(format.format(new Date()));
@@ -56,7 +78,7 @@ export default function SiteShell({children,playlistId}:{children:React.ReactNod
   },[]);
   return <div className="site-shell relative isolate overflow-hidden">
     <div className={`site-viewport${path==="/commissions"?" is-commissions":""}`} ref={viewportRef} data-intro="pending">
-    <header className="site-header">
+    <header className="site-header" data-scroll-hidden={path==="/commissions"&&headerHidden}>
       <nav aria-label="Main navigation" className="flex items-center justify-center">
         {links.map(([label,href])=><Link key={href} href={href} aria-current={path===href?"page":undefined} className={path===href?"active":""}>{label}</Link>)}
       </nav>

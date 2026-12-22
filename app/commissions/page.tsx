@@ -45,7 +45,7 @@ export default function CommissionsPage() {
         <div className="commission-status" aria-label="Commission status: opened">
           <span>COMMISSION STATUS</span><span>opened</span>
         </div>
-        <button className="commission-queue" type="button" disabled aria-label="Commission queue (not available yet)">→</button>
+        <button className="commission-queue" type="button" disabled aria-label="Commission queue (not available yet)"><span aria-hidden="true">→</span></button>
       </div>
     </div>
     <div className="commission-layout">

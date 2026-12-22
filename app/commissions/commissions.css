@@ -7,35 +7,63 @@
   background-size:3.156cqw 5.43cqw;
   background-position:1.02cqw .99cqw,2.598cqw 3.705cqw;
 }
-.is-commissions .site-header {position:sticky;top:0}
-.is-commissions .page-fade {display:none}
+.is-commissions .site-header {position:sticky;top:0;translate:0 0;transition:translate .28s cubic-bezier(.2,.75,.25,1)}
+.is-commissions[data-intro="done"] .site-header[data-scroll-hidden="true"]:not(:has(:focus-visible)) {translate:0 -105%}
+
+.is-commissions .page-fade {display:block;inset:auto 0 0;height:clamp(120px,16vh,210px);background:linear-gradient(180deg,transparent,white)}
 .is-commissions .player-wrap {position:fixed}
 .commissions-stage {
   position:relative;z-index:4;
-  padding:6.9cqw 0 3.6cqw;
+  padding:6.9cqw 0 clamp(100px,10cqw,180px);
   --commission-cream:#fffae1;
 }
 .commission-intro {display:flex;flex-direction:column;align-items:center;gap:1.78cqw}
 .commission-intro h1 {margin:0;width:41.2cqw;line-height:0}
-.commission-intro h1 img {width:100%;height:auto;display:block;user-select:none}
+.commission-intro h1 img {width:100%;height:auto;display:block;user-select:none;transform-origin:50% 65%}
+@media (prefers-reduced-motion:no-preference) {
+  .commission-intro h1 {animation:commission-title-in .85s .18s both}
+}
+@keyframes commission-title-in {
+  0% {opacity:0;transform:translateY(22px) scale(.86,.82)}
+  42% {opacity:1;transform:translateY(-8px) scale(1.045,1.075) rotate(-1.4deg)}
+  64% {transform:translateY(3px) scale(1.02,.96) rotate(.7deg)}
+  83% {transform:translateY(-3px) scale(.99,1.025) rotate(-.3deg)}
+  100% {opacity:1;transform:none}
+}
+@keyframes commission-title-wiggle {
+  0%,100% {transform:none}
+  18% {transform:translateY(2px) scale(1.035,.95) rotate(-1deg)}
+  42% {transform:translateY(-9px) scale(.98,1.065) rotate(1.3deg)}
+  65% {transform:translateY(2px) scale(1.025,.965) rotate(-.6deg)}
+  84% {transform:translateY(-2px) scale(.995,1.016)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .commission-intro h1:hover img {animation:commission-title-wiggle .72s cubic-bezier(.22,.75,.25,1) both}
+}
 .commission-status-row {display:flex;align-items:center;gap:1.37cqw;transform:translateX(-.5cqw)}
 .commission-status,.commission-queue {
   display:flex;align-items:stretch;
   border:clamp(4px,.405cqw,7px) solid #fff;border-radius:clamp(9px,.87cqw,15px);
-  overflow:hidden;font-weight:600;font-size:clamp(12px,1.39cqw,24px);letter-spacing:-.04em;line-height:1.2;color:var(--berry);
+  overflow:hidden;box-shadow:0 3px 0 #8f314626,0 5px 10px #5c495629;transition:transform .28s cubic-bezier(.18,.8,.25,1.45),box-shadow .28s ease;font-weight:600;font-size:clamp(12px,1.39cqw,24px);letter-spacing:-.04em;line-height:1.2;color:var(--berry);
 }
 .commission-status span {padding:.81cqw 2.78cqw;background:#f9dfe9;text-align:center;white-space:nowrap}
 .commission-status span+span {background:var(--commission-cream)}
 .commission-queue {align-items:center;justify-content:center;background:#f9dfe9;padding:.81cqw;aspect-ratio:1;cursor:default}
+.commission-queue span {display:block;transition:transform .26s cubic-bezier(.18,.8,.25,1.45)}
+@media (hover:hover) and (pointer:fine) {
+  .commission-status:hover {transform:translateY(-4px) scale(1.045,1.015) rotate(-.65deg);box-shadow:0 5px 0 #8f314626,0 10px 14px #5c495633}
+  .commission-queue:hover {transform:translateY(-4px) rotate(7deg) scale(1.08);box-shadow:0 5px 0 #8f314626,0 10px 14px #5c495633}
+  .commission-queue:hover span {transform:translateX(2px) scale(1.1)}
+}
 .commission-layout {
   width:57.5%;margin:7.7cqw 0 0 18.6%;
   display:grid;grid-template-columns:minmax(0,1.42fr) minmax(265px,1fr);
   align-items:start;gap:6.3cqw;
 }
-.commission-character {position:sticky;top:max(96px,9cqw);padding-top:2.5cqw}
-.commission-character-art {position:relative;width:100%;max-width:517px;margin:auto;outline-offset:5px}
+.commission-character {container-type:inline-size;align-self:stretch;padding-top:2.5cqw}
+.commission-character-art {position:sticky;top:calc(50dvh - min(100cqw,517px,70dvh)/2);width:min(100%,517px,70dvh);margin-inline:auto;outline-offset:5px}
 .commission-character-art img {display:block;width:100%;height:auto;user-select:none;transition:transform .3s cubic-bezier(.2,.8,.2,1.3)}
-.commission-character-art:hover img,.commission-character-art:focus img {transform:translateY(-5px) rotate(-1.5deg)}
+.commission-character-art:hover img,.commission-character-art:focus img {transform:translateY(-5px) rotate(-1.5deg) scale(1.025)}
 .commission-speech {position:absolute;top:1%;right:1%;background:#fff;border:2px solid var(--berry);border-radius:18px;padding:10px 14px;font-size:clamp(12px,1cqw,17px);font-weight:600;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1.3);pointer-events:none;box-shadow:2px 4px 0 #8f31461f;max-width:72%;text-align:center}
 .commission-speech::after {content:"";position:absolute;bottom:-8px;left:25%;width:13px;height:13px;background:#fff;border-right:2px solid var(--berry);border-bottom:2px solid var(--berry);transform:rotate(45deg)}
 .commission-character-art:hover .commission-speech,.commission-character-art:focus .commission-speech {opacity:1;transform:translateY(0) scale(1)}
@@ -66,7 +94,8 @@
   .commission-status span {padding:10px 12px}
   .commission-queue {padding:8px}
   .commission-layout {width:min(82%,420px);margin:32px auto 0;display:flex;flex-direction:column;align-items:center;gap:32px}
-  .commission-character {position:relative;top:auto;width:min(75%,280px);padding:0}
+  .commission-character {align-self:center;width:min(75%,280px);padding:0}
+  .commission-character-art {position:relative;top:auto;width:100%}
   .commission-cards {width:100%;gap:42px}
   .commission-card {padding:26px 24px}
   .commission-card h2 {font-size:18px}
