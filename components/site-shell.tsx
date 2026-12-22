@@ -25,7 +25,7 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
   const wipe=usePageWipe(path);
   const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
-  useEffect(()=>{if(window.matchMedia("(hover: hover) and (pointer: fine)").matches)preloadSfx();},[]);
+  useEffect(()=>{if(window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)").matches)preloadSfx();},[]);
   useLayoutEffect(()=>{
     const viewport=viewportRef.current;
     if(!viewport)return;

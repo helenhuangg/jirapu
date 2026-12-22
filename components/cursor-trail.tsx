@@ -9,7 +9,7 @@ const SPACING = 48;
 export default function CursorTrail({ assets }: { assets: string[] }) {
   const [enabled,setEnabled] = useState(false);
   useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const update = () => setEnabled(media.matches);
     update();
     media.addEventListener("change", update);

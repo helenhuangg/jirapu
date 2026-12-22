@@ -234,7 +234,7 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .brand-logo {width:min(72cqw,380px,42svh)}
   .brand-row {width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:6px;white-space:normal}
   .tagline {font-size:clamp(10px,2.65cqw,12px);padding:7px 8px;max-width:100%;text-align:center}
-  .flower-box {width:25px}
+  .flower-box {width:25px;height:25px;min-width:25px;min-height:25px;flex:0 0 25px;aspect-ratio:1 / 1}
   .sticker-character {left:auto;right:5%;top:64%;width:min(43cqw,23svh,185px)}
   .player-wrap {bottom:max(14px,env(safe-area-inset-bottom));right:3%}
 }
