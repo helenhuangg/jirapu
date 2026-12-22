@@ -26,7 +26,12 @@ export default function SiteShell({children,playlistId,tracks,timezone,trailAsse
   const wipe=usePageWipe(path);
   const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
-  useEffect(()=>{if(window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)").matches)preloadSfx();},[]);
+  useEffect(()=>{
+    if(window.matchMedia("(min-width: 701px) and (hover: hover) and (pointer: fine)").matches){preloadSfx();return;}
+    // Load only small pickup/drop sounds after the critical first render.
+    const timer=setTimeout(()=>preloadSfx(["pop","blop"]),650);
+    return ()=>clearTimeout(timer);
+  },[]);
   useLayoutEffect(()=>{
     const viewport=viewportRef.current;
     if(!viewport)return;

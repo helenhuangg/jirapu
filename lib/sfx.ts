@@ -24,9 +24,9 @@ function getSound(name: Sound) {
   return sound;
 }
 
-export function preloadSfx() {
+export function preloadSfx(names:Sound[]=Object.keys(files) as Sound[]) {
   if (typeof Audio === "undefined") return;
-  for (const name of Object.keys(files) as Sound[]) getSound(name);
+  for (const name of names) getSound(name);
 }
 
 export function playSfx(name: Sound) {

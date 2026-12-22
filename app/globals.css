@@ -227,9 +227,9 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
   .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker-paper) {animation:mobile-rise .32s ease-out both}
   .site-viewport[data-intro="mobile"] .sticker-paper {animation-delay:.045s}
   .page-wipe {display:none!important}
-  .sticker {transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+  .sticker {transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;scale:none;transition:none;-webkit-touch-callout:none;-webkit-user-select:none}
   .sticker-paper {will-change:auto;transition:none;transform:none;filter:none}
-  .sticker.is-lifting {scale:1.045}
+  .sticker.is-lifting {scale:1}
   .sticker[data-touch="true"] .sticker-paper {transition:none;filter:none}
   .sticker:hover:not(.is-lifting) .sticker-paper {transform:none;filter:none}
   .sticker.is-lifting .sticker-paper {transform:none;filter:none;will-change:auto}
@@ -319,3 +319,8 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 /* Content-managed bios may wrap without stretching the square icon buttons. */
 .tagline {white-space:normal;text-align:center;height:auto;max-width:min(65cqw,580px);overflow-wrap:anywhere}
 @media(max-width:700px){.tagline{max-width:100%}}
+
+/* Touch stickers use only the outer button's compositor transform. */
+.sticker[data-touch="true"] {scale:none;transition:none;will-change:transform;backface-visibility:hidden}
+.sticker[data-touch="true"] .sticker-paper {transform:none;filter:none;transition:none;will-change:auto}
+.sticker[data-touch="true"]:hover .sticker-paper {transform:none;filter:none}
