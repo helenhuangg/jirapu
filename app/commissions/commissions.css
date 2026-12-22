@@ -66,16 +66,23 @@
 .commission-character-art:hover .commission-speech,.commission-character-art:focus .commission-speech {opacity:1;transform:translateY(0) scale(1)}
 .commission-cards {display:flex;flex-direction:column;gap:9.75cqw;min-width:0}
 .commission-card {
-  position:relative;isolation:isolate;background:#f9d7e0;border:0;
+  position:relative;isolation:isolate;border:0;
+  --card-tint:249 215 224;
+  background:
+    radial-gradient(ellipse at 5% 4%,rgb(255 255 255 / .92) 0%,transparent 58%),
+    radial-gradient(ellipse at 98% 93%,rgb(255 255 255 / .88) 0%,transparent 62%),
+    linear-gradient(153deg,rgb(var(--card-tint) / .94),rgb(var(--card-tint) / .79));
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
   border-radius:clamp(17px,1.74cqw,30px);
   padding:clamp(20px,2.083cqw,36px);min-height:34.2cqw;
   display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;letter-spacing:-.015em;line-height:1.5;
-  box-shadow:0 0 14px 11px #ffffffd9;
+  box-shadow:0 0 24px 10px rgb(255 255 255 / .72),inset 0 0 32px rgb(255 255 255 / .48);
 }
 .commission-card-dots {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible;pointer-events:none}
 .commission-card-dots rect {fill:none;stroke:var(--berry);stroke-width:3.5px;stroke-dasharray:0 10;stroke-linecap:round;rx:clamp(15px,1.74cqw,28px)}
-.commission-card--cream {background:var(--commission-cream)}
+.commission-card--cream {--card-tint:255 245 195}
 .commission-card h2 {font-size:clamp(20px,1.6cqw,29px);font-weight:700;margin:0 0 clamp(17px,1.85cqw,32px)}
 .commission-card-entries {display:flex;flex-direction:column;gap:clamp(18px,1.85cqw,32px);width:100%}
 .commission-entry {display:flex;flex-direction:column;gap:clamp(4px,.405cqw,7px)}
