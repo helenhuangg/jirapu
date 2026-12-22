@@ -99,8 +99,9 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .track-title {font-size:3.34cqw;letter-spacing:-.04em;font-weight:500;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:none;border:0;color:#6c6c6c;padding:1px;transition:color .2s}
 .track-title:hover {color:var(--berry)}
 .music-progress {width:83%;position:relative;height:2.58cqw;display:flex;align-items:center;margin-top:1cqw}
-.music-progress img {width:100%;height:100%;object-fit:contain;display:block}
-.progress-fill {position:absolute;left:0;top:35%;height:45%;background:#9fbec4;border-radius:99px;max-width:100%}
+.progress-track {position:relative;width:100%;height:1.65cqw;border-radius:999px;background:#bed9dd}
+.progress-fill {position:absolute;left:0;top:0;height:100%;background:#97bbc1;border-radius:999px;max-width:100%}
+.progress-dot {position:absolute;top:50%;height:2.2cqw;width:2.2cqw;background:#fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 1px 2px #79989a45;transition:left .2s linear}
 .music-meta {display:flex;align-items:center;justify-content:center;gap:5.4cqw;font-size:2.57cqw;color:#777;line-height:1.1}
 .music-meta button {display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent}
 .music-meta img {width:3.5cqw;height:auto;display:block}
