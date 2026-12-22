@@ -8,19 +8,35 @@ import gsap from "gsap";
 import {preloadSfx} from "@/lib/sfx";
 import {usePageWipe} from "./page-wipe";
 
+function FooterClock() {
+  const [now,setNow]=useState("");
+  useEffect(()=>{
+    const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
+    const update=()=>setNow(format.format(new Date()));
+    update();
+    const interval=setInterval(update,1000);
+    return ()=>clearInterval(interval);
+  },[]);
+  return <time>{now||"00:00:00"}</time>;
+}
 const links = [["home","/"],["commissions","/commissions"],["about","/about"]] as const;
 export default function SiteShell({children,playlistId,trailAssets}:{children:React.ReactNode;playlistId:string;trailAssets:string[]}) {
   const path=usePathname();
   const wipe=usePageWipe(path);
-  const [now,setNow]=useState("");
   const [headerHidden,setHeaderHidden]=useState(false);
   const viewportRef=useRef<HTMLDivElement>(null);
-  useEffect(()=>{preloadSfx();},[]);
+  useEffect(()=>{if(window.matchMedia("(hover: hover) and (pointer: fine)").matches)preloadSfx();},[]);
   useLayoutEffect(()=>{
     const viewport=viewportRef.current;
     if(!viewport)return;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
     if(reduced.matches){viewport.dataset.intro="done";return;}
+    if(window.matchMedia("(max-width: 700px), (hover: none) and (pointer: coarse)").matches){
+      // Mobile gets a short, compositor-friendly entrance, without repainting the viewport clip path.
+      viewport.dataset.intro="mobile";
+      const timer=setTimeout(()=>{viewport.dataset.intro="done";},420);
+      return ()=>clearTimeout(timer);
+    }
     const context=gsap.context(()=>{
       const logo=viewport.querySelector(".brand-logo");
       const header=viewport.querySelector(".site-header");
@@ -74,13 +90,6 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
     window.addEventListener("scroll",onScroll,{passive:true});
     return ()=>{window.removeEventListener("scroll",onScroll);if(frame)cancelAnimationFrame(frame);};
   },[path]);
-  useEffect(()=>{
-    const format=new Intl.DateTimeFormat(undefined,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZoneName:"short"});
-    const update=()=>setNow(format.format(new Date()));
-    update();
-    const interval=setInterval(update,1000);
-    return ()=>clearInterval(interval);
-  },[]);
   return <>
   <div className="site-shell relative isolate overflow-hidden">
     <div className={`site-viewport${path==="/commissions"?" is-commissions":""}`} ref={viewportRef} data-intro="pending">
@@ -94,7 +103,7 @@ export default function SiteShell({children,playlistId,trailAssets}:{children:Re
     <MusicPlayer playlistId={playlistId} />
     </div>
     <footer className="site-footer">
-      <div><time>{now||"00:00:00"}</time></div>
+      <div><FooterClock /></div>
       <div>Made with lots of love by <a href="https://helens.design" target="_blank" rel="noopener noreferrer">Helen</a></div>
     </footer>
   </div>

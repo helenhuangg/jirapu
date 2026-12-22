@@ -208,3 +208,41 @@ button:focus-visible,a:focus-visible {outline:2px dashed var(--berry);outline-of
 .cursor-trail {position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
 .cursor-trail img {position:absolute;left:0;top:0;width:clamp(34px,4vw,56px);height:clamp(34px,4vw,56px);object-fit:contain;opacity:0;user-select:none;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 2px 3px #8f31461a)}
 @media (prefers-reduced-motion:reduce), (any-pointer:none) {.cursor-trail{display:none}}
+
+/* Touch layout: avoid expensive full-screen repaints and keep the hero readable
+   on narrow phones, including when the browser address bar expands or retracts. */
+@keyframes mobile-rise {from{opacity:.3;transform:translateY(9px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:700px), (hover:none) and (pointer:coarse) {
+  .site-viewport:not(.is-commissions) {height:100svh}
+  .site-viewport[data-intro="pending"] {animation:none;clip-path:none}
+  .site-viewport[data-intro="pending"] :is(.brand-logo,.site-header,.brand-row > *,.sticker,.player-wrap) {animation:none;opacity:1}
+  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:mobile-rise .32s ease-out both}
+  .site-viewport[data-intro="mobile"] .sticker {animation-delay:.045s}
+  .page-wipe {display:none!important}
+  .sticker-paper {will-change:auto;transition:transform 140ms ease-out}
+  .sticker:hover:not(.is-lifting) .sticker-paper {transform:none;filter:none}
+  .sticker.is-lifting .sticker-paper {transform:rotate(var(--drag-angle)) scale(1.06);filter:none;will-change:transform}
+  .sticker-paper.has-landed {animation:mobile-stick-drop .24s ease-out both}
+  .music-shell {transition:width .2s ease-out}
+  .player-status {top:auto;bottom:calc(100% + 5px);background:#fff9;border-radius:6px;padding-inline:4px}
+}
+@keyframes mobile-stick-drop {0%{transform:scale(1.06)}55%{transform:scale(.98)}100%{transform:none}}
+@media (max-width:700px) {
+  .site-header nav {gap:12px}
+  .site-header a,.site-header a.active {padding:10px 6px}
+  .hero-brand {width:94%;gap:12px}
+  .brand-logo {width:min(72cqw,380px,42svh)}
+  .brand-row {width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;gap:6px;white-space:normal}
+  .tagline {font-size:clamp(10px,2.65cqw,12px);padding:7px 8px;max-width:100%;text-align:center}
+  .flower-box {width:25px}
+  .sticker-character {left:auto;right:5%;top:64%;width:min(43cqw,23svh,185px)}
+  .player-wrap {bottom:max(14px,env(safe-area-inset-bottom));right:3%}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .brand-logo {width:min(27cqw,36svh)}
+  .hero-brand {gap:8px}
+  .sticker-character {top:38%;width:min(26cqw,48svh)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-viewport[data-intro="mobile"] :is(.brand-logo,.brand-row,.sticker) {animation:none}
+}

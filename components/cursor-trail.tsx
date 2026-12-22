@@ -1,12 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 const POOL_SIZE = 18;
 const SPACING = 48;
 
 export default function CursorTrail({ assets }: { assets: string[] }) {
+  const [enabled,setEnabled] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const update = () => setEnabled(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return enabled ? <MouseTrail assets={assets} /> : null;
+}
+
+function MouseTrail({ assets }: { assets: string[] }) {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

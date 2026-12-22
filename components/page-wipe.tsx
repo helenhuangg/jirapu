@@ -56,7 +56,7 @@ export function usePageWipe(pathname:string) {
   useLayoutEffect(()=>{
     if(previousPath.current===pathname)return;
     previousPath.current=pathname;
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 700px), (hover: none) and (pointer: coarse)").matches){
       tween.current?.kill();finish();return;
     }
     if(navigating.current&&covered.current){uncover();return;}
@@ -79,7 +79,7 @@ export function usePageWipe(pathname:string) {
 
   function navigate(event:MouseEvent<HTMLAnchorElement>,href:string) {
     if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||href===pathname)return;
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 700px), (hover: none) and (pointer: coarse)").matches)return;
     const svg=svgRef.current,stroke=strokeRef.current;
     if(!svg||!stroke)return;
     event.preventDefault();

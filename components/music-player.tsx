@@ -52,6 +52,11 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   const embedHost = useRef<HTMLDivElement>(null);
   const playerRef = useRef<HTMLElement>(null);
   const [touchExpanded, setTouchExpanded] = useState(false);
+  const [requested, setRequested] = useState(false);
+  useEffect(() => {
+    // Defer third-party scripts/iframe on small or touch screens until someone uses the player.
+    if (!window.matchMedia("(max-width: 700px), (hover: none) and (pointer: coarse)").matches) setRequested(true);
+  }, []);
   useEffect(() => {
     const dismiss = (event: PointerEvent) => {
       if (event.target instanceof Node && !playerRef.current?.contains(event.target)) setTouchExpanded(false);
@@ -113,6 +118,7 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
   };
 
   useEffect(() => {
+    if (!requested) return;
     let active = true;
     const install = (api: SpotifyApi) => {
       if (!active || !embedHost.current || controller.current) return;
@@ -171,12 +177,13 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
       controller.current = null;
       isReady.current = false;
     };
-  }, []);
+  }, [requested]);
 
   function togglePlay() {
     playSfx("play");
     if (!controller.current || !isReady.current) {
       pendingPlay.current = true;
+      setRequested(true);
       setStatus("Connecting to Spotify…");
       return;
     }
@@ -207,7 +214,7 @@ export default function MusicPlayer({ playlistId }: { playlistId: string }) {
     {/* The supported Spotify Embed interface provides the actual stream; our controls select tracks. */}
     <div className="spotify-engine" ref={embedHost} aria-hidden="true" inert />
     <div className="music-shell" data-expanded={touchExpanded} onPointerDown={event => {
-      if (event.pointerType !== "mouse") setTouchExpanded(true);
+      if (event.pointerType !== "mouse") { setTouchExpanded(true); setRequested(true); }
     }}>
       <div className="control-wheel">
         <img src="/assets/wheel.png" className="wheel-art" alt="" draggable={false} />
