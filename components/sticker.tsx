@@ -25,7 +25,8 @@ export default function DraggableSticker({id,label,src}:{id:string,label:string,
     const stage=e.currentTarget.parentElement;
     if(!stage)return;
     e.preventDefault();
-    e.currentTarget.focus({preventScroll:true});
+    // Pointer dragging should not trigger the keyboard-only focus outline.
+    e.currentTarget.blur();
     e.currentTarget.setPointerCapture(e.pointerId);
     drag.current={pointerX:e.clientX,pointerY:e.clientY,origin:offset,width:stage.clientWidth,height:stage.clientHeight,lastX:e.clientX};
     setStack(++topLayer);setLifting(true);setAngle(-3);
