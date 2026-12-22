@@ -166,3 +166,29 @@
 .commission-queue[href] {cursor:pointer;text-decoration:none}
 .cms-title {text-align:center;font:700 clamp(30px,4.3cqw,68px)/1.2 "Brush Script MT","Snell Roundhand",cursive;color:var(--paper-blue);-webkit-text-stroke:3px var(--berry);paint-order:stroke fill;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 4px 1px #8f314633);overflow-wrap:anywhere}
 .commission-entry p,.about-details dd {white-space:pre-line;overflow-wrap:anywhere}
+
+/* Desktop: terms and pricing flank the centered, sticky character.
+   Tablet and phone layouts retain the existing stacked cards. */
+@media (min-width:960px) and (hover:hover) and (pointer:fine), (min-width:1200px) and (pointer:fine) {
+  .commission-layout {
+    width:min(91%,1600px);
+    margin:clamp(45px,5.8cqw,90px) auto 0;
+    grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);
+    grid-template-areas:"terms character pricing";
+    gap:clamp(22px,2.8cqw,48px);
+    align-items:start;
+  }
+  .commission-cards {display:contents}
+  .commission-card--cream {grid-area:terms}
+  .commission-card--pink {grid-area:pricing}
+  .commission-character {
+    grid-area:character;
+    align-self:stretch;
+    padding-top:0;
+  }
+  .commission-character-art {
+    width:min(100%,517px,70dvh);
+    top:calc(50dvh - min(100cqw,517px,70dvh)/2);
+  }
+  .commission-card {min-width:0;min-height:0;padding:clamp(20px,2.4cqw,40px) clamp(16px,2cqw,32px)}
+}

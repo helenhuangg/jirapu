@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import {existsSync} from "node:fs";
-import {join} from "node:path";
 import "../globals.css";
 import SiteShell from "@/components/site-shell";
 import {getSiteContent} from "@/lib/site-content";
@@ -13,15 +11,10 @@ export const metadata: Metadata = {
   openGraph: { title: "Jirapu Kei", description: "Marvel Rivals modder & multi-media artist", type: "website", images: [{url:"/og-image.jpg",width:1728,height:1010,type:"image/jpeg",alt:"Jirapu Kei portfolio artwork"}] },
   twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
 };
-const objectNames = ["Object", ...Array.from({length: 15}, (_, i) => `Object-${i + 1}`)];
-const customTrail = objectNames.flatMap(name => {
-  const file = [`${name}.webp`, `${name}.png`].find(file => existsSync(join(process.cwd(), "public", "cursor-trail", file)));
-  return file ? [`/cursor-trail/${file}`] : [];
-});
-const trailAssets = customTrail.length ? customTrail : [
-  "/assets/flower.png", "/assets/star-big.png", "/assets/note.png",
-  "/assets/star-small.png", "/assets/treble.png",
-];
+// Public assets are served by Vercel's static CDN, not guaranteed to exist
+// in the serverless function's local filesystem. Reference our verified assets
+// directly instead of accidentally switching to the fallback artwork.
+const trailAssets = ["Object", ...Array.from({length:15},(_,i)=>`Object-${i+1}`)].map(name=>`/cursor-trail/${name}.png`);
 
 export default async function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
   const {playlistId,tracks,footer}=await getSiteContent();
